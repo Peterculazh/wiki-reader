@@ -47,7 +47,7 @@ describe('Stats (e2e): POSITIVE', () => {
   });
 
   beforeEach(async () => {
-    await db.pool.query('TRUNCATE changes');
+    await db.pool.query('TRUNCATE changes, digests');
   });
 
   async function waitForStoredChanges(count: number) {
@@ -281,6 +281,38 @@ describe('Stats (e2e): POSITIVE', () => {
         costUsd: 0.005253,
         items: digest.items,
       });
+    });
+  });
+
+  describe('POST /reports/digests', () => {
+    it('Should save a digest that GET latest then returns', async () => {
+      const digest = makeDigest();
+
+      const created = await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(digest)
+        .expect(201);
+
+      expect(created.body).toEqual({ id: expect.any(String) });
+
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(latest.body).toEqual({ id: created.body.id, ...digest });
+    });
+
+    it('Should save a digest without dataUntil', async () => {
+      await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(makeDigest({ dataUntil: null }))
+        .expect(201);
+
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(latest.body.dataUntil).toBeNull();
     });
   });
 });

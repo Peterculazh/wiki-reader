@@ -1,7 +1,9 @@
 import {
+  Body,
   Controller,
   Get,
   NotFoundException,
+  Post,
   Query,
   StreamableFile,
 } from '@nestjs/common';
@@ -16,6 +18,7 @@ import { toGetPageEdits } from './mappers/toGetPageEdits.js';
 import { toDataStatus } from './mappers/toDataStatus.js';
 import { toDigest } from './mappers/toDigest.js';
 import { DigestService } from '../domain/digest.service.js';
+import { CreateDigestDTO } from './dto/createDigestDTO.js';
 
 @Controller()
 export class StatsController {
@@ -88,5 +91,12 @@ export class StatsController {
     const row = await this.digestService.getLatest();
     if (!row) throw new NotFoundException('No digest yet');
     return toDigest(row);
+  }
+
+  @Post('reports/digests')
+  async saveDigest(@Body() dto: CreateDigestDTO) {
+    const savedDigestId = await this.digestService.save(dto);
+
+    return { id: savedDigestId };
   }
 }

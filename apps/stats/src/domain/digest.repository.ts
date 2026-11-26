@@ -27,8 +27,8 @@ export type DigestRow = {
 export class DigestRepository {
   constructor(@Inject(DB_POOL) private readonly pool: Pool) {}
 
-  async save(digest: DigestCreate) {
-    await this.pool.query(
+  async save(digest: DigestCreate): Promise<string> {
+    const result = await this.pool.query(
       `
       INSERT INTO digests (generated_at, hours, wikis, data_until, skipped_pages, cost_usd, items)
       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)
@@ -44,6 +44,7 @@ export class DigestRepository {
         JSON.stringify(digest.items),
       ],
     );
+    return result.rows[0].id;
   }
 
   async findLatest(): Promise<DigestRow | null> {
