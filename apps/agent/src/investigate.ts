@@ -116,7 +116,7 @@ const tools: Anthropic.Tool[] = [
   },
 ];
 
-async function runTool(
+export async function runTool(
   name: string,
   input: Record<string, unknown>,
   defaultHours: number,
@@ -135,9 +135,8 @@ async function runTool(
         );
       }
       const params = new URLSearchParams({ wiki, title });
-      if (hours !== undefined)
-        params.set('hours', String(hours ?? defaultHours));
-      if (limit !== undefined) params.set('limit', String(limit ?? 50));
+      params.set('hours', String(hours ?? defaultHours));
+      params.set('limit', String(limit ?? 50));
       return callStats(`/reports/page-edits?${params}`);
     }
 
@@ -155,88 +154,85 @@ export async function investigate(
   const messages: Anthropic.MessageParam[] = [
     {
       role: 'user',
-      content: ` What happened to "${title} on ${wiki} in the last ${hours} hours? Classify the editing activity.`,
+      content: `What happened to "${title}" on ${wiki} in the last ${hours} hours? Classify the editing activity.`,
     },
   ];
 
-  for (let step = 1; step <= MAX_STEPS; step++) {
-    let totalIn = 0;
-    let totalOut = 0;
-    try {
-      for (let step = 1; step <= MAX_STEPS; step++) {
-        const response = await client.messages.create({
-          model: MODEL,
-          max_tokens: 4000,
-          system: SYSTEM_PROMPT,
-          tools,
-          messages,
-        });
-        usage.inputTokens += response.usage.input_tokens;
-        usage.outputTokens += response.usage.output_tokens;
+  let totalIn = 0;
+  let totalOut = 0;
+  try {
+    for (let step = 1; step <= MAX_STEPS; step++) {
+      const response = await client.messages.create({
+        model: MODEL,
+        max_tokens: 4000,
+        system: SYSTEM_PROMPT,
+        tools,
+        messages,
+      });
+      usage.inputTokens += response.usage.input_tokens;
+      usage.outputTokens += response.usage.output_tokens;
 
-        const { input_tokens, output_tokens } = response.usage;
-        totalIn += input_tokens;
-        totalOut += output_tokens;
-        console.error(
-          `step ${step}: ${response.stop_reason}, in ${input_tokens} / out ${output_tokens}`,
-        );
-
-        messages.push({ role: 'assistant', content: response.content });
-
-        const verdict = response.content.find(
-          (block): block is Anthropic.ToolUseBlock =>
-            block.type === 'tool_use' && block.name === TOOLS.SUBMIT_VERDICT,
-        );
-        if (verdict) {
-          return verdict.input;
-        }
-
-        if (response.stop_reason === 'end_turn') {
-          messages.push({
-            role: 'user',
-            content:
-              'Finish by calling submit_verdict. Do not answer with plain text.',
-          });
-          continue;
-        }
-        if (response.stop_reason !== 'tool_use') {
-          throw new Error(`Unexpected stop_reason: ${response.stop_reason}`);
-        }
-
-        const results: Anthropic.ToolResultBlockParam[] = [];
-        for (const block of response.content) {
-          if (block.type !== 'tool_use') continue;
-          console.error(`  → ${block.name} ${JSON.stringify(block.input)}`);
-          try {
-            const content = await runTool(
-              block.name,
-              block.input as Record<string, unknown>,
-              hours,
-            );
-            results.push({
-              type: 'tool_result',
-              tool_use_id: block.id,
-              content,
-            });
-          } catch (err) {
-            results.push({
-              type: 'tool_result',
-              tool_use_id: block.id,
-              content: err instanceof Error ? err.message : String(err),
-              is_error: true,
-            });
-          }
-        }
-        messages.push({ role: 'user', content: results });
-      }
-      throw new Error(`No verdict after ${MAX_STEPS} steps`);
-    } finally {
-      const cost = (totalIn * 0.1 + totalOut * 0.5) / 1_000_000;
+      const { input_tokens, output_tokens } = response.usage;
+      totalIn += input_tokens;
+      totalOut += output_tokens;
       console.error(
-        `total: in ${totalIn} / out ${totalOut}, ~$${cost.toFixed(4)}`,
+        `step ${step}: ${response.stop_reason}, in ${input_tokens} / out ${output_tokens}`,
       );
-    }
-  }
 
-  throw new Error(`No verdict after ${MAX_STEPS} steps`);
+      messages.push({ role: 'assistant', content: response.content });
+
+      const verdict = response.content.find(
+        (block): block is Anthropic.ToolUseBlock =>
+          block.type === 'tool_use' && block.name === TOOLS.SUBMIT_VERDICT,
+      );
+      if (verdict) {
+        return verdict.input;
+      }
+
+      if (response.stop_reason === 'end_turn') {
+        messages.push({
+          role: 'user',
+          content:
+            'Finish by calling submit_verdict. Do not answer with plain text.',
+        });
+        continue;
+      }
+      if (response.stop_reason !== 'tool_use') {
+        throw new Error(`Unexpected stop_reason: ${response.stop_reason}`);
+      }
+
+      const results: Anthropic.ToolResultBlockParam[] = [];
+      for (const block of response.content) {
+        if (block.type !== 'tool_use') continue;
+        console.error(`  → ${block.name} ${JSON.stringify(block.input)}`);
+        try {
+          const content = await runTool(
+            block.name,
+            block.input as Record<string, unknown>,
+            hours,
+          );
+          results.push({
+            type: 'tool_result',
+            tool_use_id: block.id,
+            content,
+          });
+        } catch (err) {
+          results.push({
+            type: 'tool_result',
+            tool_use_id: block.id,
+            content: err instanceof Error ? err.message : String(err),
+            is_error: true,
+          });
+        }
+      }
+      messages.push({ role: 'user', content: results });
+    }
+
+    throw new Error(`No verdict after ${MAX_STEPS} steps`);
+  } finally {
+    const cost = costUsd(totalIn, totalOut);
+    console.error(
+      `total: in ${totalIn} / out ${totalOut}, ~$${cost.toFixed(4)}`,
+    );
+  }
 }
