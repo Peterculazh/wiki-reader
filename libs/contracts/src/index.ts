@@ -70,3 +70,40 @@ export type LiveStreamEvents = {
 };
 
 export type LiveStreamEventName = keyof LiveStreamEvents;
+
+/** Categories the agent's submit_verdict allows (apps/agent/src/investigate.ts) */
+export type DigestCategory =
+  | 'news_or_event'
+  | 'edit_war'
+  | 'vandalism_reverted'
+  | 'single_author'
+  | 'bots'
+  | 'unclear'
+  | 'no_unusual_activity';
+
+/** One investigated page: `verdict`, or `error` when the investigation failed */
+export type DigestItem = {
+  wiki: string;
+  title: string;
+  edits: number;
+  authors: number;
+  verdict?: {
+    category: DigestCategory;
+    confidence: 'low' | 'medium' | 'high';
+    summary: string;
+    evidence: string[];
+  };
+  error?: string;
+};
+
+/** GET /reports/digests/latest of apps/stats */
+export type Digest = {
+  id: string;
+  generatedAt: string;
+  hours: number;
+  wikis: string[];
+  dataUntil: string | null;
+  skippedPages: number;
+  costUsd: number;
+  items: DigestItem[];
+};
