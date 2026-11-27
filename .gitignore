@@ -60,3 +60,6 @@ docker-compose.override.yml
 .vscode
 
 .claude/settings.local.json
+
+# Digests the agent couldn't send to stats
+digests/

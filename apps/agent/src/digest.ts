@@ -1,5 +1,6 @@
 import { costUsd, investigate, type Usage } from './investigate.ts';
-import { getJson } from './helper/callStats.ts';
+import { getJson, postJson } from './helper/callStats.ts';
+import { mkdir, writeFile } from 'node:fs/promises';
 
 const WIKIS = (process.env.AGENT_WIKIS ?? 'ukwiki,enwiki').split(',');
 const DIGEST_SIZE = Number(process.env.DIGEST_SIZE ?? 3);
@@ -75,4 +76,21 @@ async function digest() {
   };
 }
 
-console.log(JSON.stringify(await digest(), null, 2));
+const result = await digest();
+console.log(JSON.stringify(result, null, 2));
+
+if (result) {
+  try {
+    const { id } = await postJson('/reports/digests', result);
+    console.error(`Digest saved to stats, id ${id}`);
+  } catch (err) {
+    // The LLM calls are already paid for: the result must not be lost
+    const file = `digests/${result.generatedAt.replaceAll(':', '-')}.json`;
+    await mkdir('digests', { recursive: true });
+    await writeFile(file, JSON.stringify(result, null, 2));
+    console.error(
+      `Couldn't save the digest to stats (${err instanceof Error ? err.message : err}), wrote it to ${file}`,
+    );
+    process.exitCode = 1;
+  }
+}

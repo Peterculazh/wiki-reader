@@ -17,3 +17,17 @@ export async function callStats(path: string) {
   ]);
   return JSON.stringify({ ...status, ...data });
 }
+
+export async function postJson(path: string, body: unknown) {
+  const response = await fetch(`${STATS_URL}${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    throw new Error(
+      `stats responded with ${response.status}: ${await response.text()}`,
+    );
+  }
+  return response.json();
+}

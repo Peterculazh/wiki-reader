@@ -1,6 +1,7 @@
 import { Activity } from 'lucide-react';
 import { LiveBadge } from './liveBage';
 import { DownloadReport } from './downloadReport';
+import { DataFreshness } from './dataFreshness';
 
 export default function Header() {
   return (
@@ -17,7 +18,8 @@ export default function Header() {
         </div>
         <LiveBadge className="ml-3" />
       </div>
-      <div>
+      <div className="flex flex-wrap items-center gap-3">
+        <DataFreshness />
         <DownloadReport />
       </div>
     </header>

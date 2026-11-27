@@ -26,7 +26,7 @@ export class CreateDigestDTO {
 
   @IsOptional()
   @IsISO8601()
-  dataUntil?: string | null;
+  dataUntil: string | null;
 
   @IsInt()
   @Min(0)
