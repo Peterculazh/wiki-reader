@@ -1,0 +1,219 @@
+{
+  "wiki": "enwiki",
+  "title": "Mass media",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:24.325Z",
+  "expected": ["unclear", "news_or_event"],
+  "note": "16 authors but spread over 11 h with no burst, many new accounts; no visible event, maybe a class assignment",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:20.976Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Mass media",
+    "hours": 12,
+    "summary": {
+      "authors": 16,
+      "botEdits": 0,
+      "bytesDelta": 4348,
+      "edits": 28
+    },
+    "edits": [
+      {
+        "author": "ClarkBurbank",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T12:21:25.926Z",
+        "type": "edit"
+      },
+      {
+        "author": "ClarkBurbank",
+        "bot": false,
+        "bytesDelta": -76,
+        "time": "2026-11-27T12:21:03.176Z",
+        "type": "edit"
+      },
+      {
+        "author": "ClarkBurbank",
+        "bot": false,
+        "bytesDelta": -14,
+        "time": "2026-11-27T11:15:03.864Z",
+        "type": "edit"
+      },
+      {
+        "author": "Whizz40",
+        "bot": false,
+        "bytesDelta": 112,
+        "time": "2026-11-27T10:43:46.477Z",
+        "type": "edit"
+      },
+      {
+        "author": "Whizz40",
+        "bot": false,
+        "bytesDelta": 130,
+        "time": "2026-11-27T10:36:10.852Z",
+        "type": "edit"
+      },
+      {
+        "author": "Whizz40",
+        "bot": false,
+        "bytesDelta": 4,
+        "time": "2026-11-27T10:28:37.101Z",
+        "type": "edit"
+      },
+      {
+        "author": "Whizz40",
+        "bot": false,
+        "bytesDelta": -37,
+        "time": "2026-11-27T10:24:37.610Z",
+        "type": "edit"
+      },
+      {
+        "author": "Whizz40",
+        "bot": false,
+        "bytesDelta": 543,
+        "time": "2026-11-27T10:23:49.992Z",
+        "type": "edit"
+      },
+      {
+        "author": "Whizz40",
+        "bot": false,
+        "bytesDelta": 884,
+        "time": "2026-11-27T10:21:47.022Z",
+        "type": "edit"
+      },
+      {
+        "author": "Andi Fugard",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T09:34:54.974Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-62421-12",
+        "bot": false,
+        "bytesDelta": -57,
+        "time": "2026-11-27T09:32:27.173Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-62421-12",
+        "bot": false,
+        "bytesDelta": 2424,
+        "time": "2026-11-27T09:32:05.234Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-57767-13",
+        "bot": false,
+        "bytesDelta": 3,
+        "time": "2026-11-27T09:09:36.375Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-57767-13",
+        "bot": false,
+        "bytesDelta": -240,
+        "time": "2026-11-27T09:01:17.706Z",
+        "type": "edit"
+      },
+      {
+        "author": "DrinkBromieafteraCentury",
+        "bot": false,
+        "bytesDelta": 246,
+        "time": "2026-11-27T06:12:25.560Z",
+        "type": "edit"
+      },
+      {
+        "author": "Szxq",
+        "bot": false,
+        "bytesDelta": -49,
+        "time": "2026-11-27T05:59:59.356Z",
+        "type": "edit"
+      },
+      {
+        "author": "Masonpeter",
+        "bot": false,
+        "bytesDelta": 13,
+        "time": "2026-11-27T05:57:30.924Z",
+        "type": "edit"
+      },
+      {
+        "author": "Masonpeter",
+        "bot": false,
+        "bytesDelta": 36,
+        "time": "2026-11-27T05:43:17.611Z",
+        "type": "edit"
+      },
+      {
+        "author": "Sohom Datta",
+        "bot": false,
+        "bytesDelta": 59,
+        "time": "2026-11-27T05:24:00.430Z",
+        "type": "edit"
+      },
+      {
+        "author": "Feedmepaperr",
+        "bot": false,
+        "bytesDelta": -51,
+        "time": "2026-11-27T05:14:43.478Z",
+        "type": "edit"
+      },
+      {
+        "author": "MinecraftExp123",
+        "bot": false,
+        "bytesDelta": 7,
+        "time": "2026-11-27T03:42:03.694Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-62264-11",
+        "bot": false,
+        "bytesDelta": 51,
+        "time": "2026-11-27T03:29:18.254Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grey.vs.gray",
+        "bot": false,
+        "bytesDelta": -185,
+        "time": "2026-11-27T02:43:33.018Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grey.vs.gray",
+        "bot": false,
+        "bytesDelta": -5,
+        "time": "2026-11-27T02:38:16.373Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grey.vs.gray",
+        "bot": false,
+        "bytesDelta": 42,
+        "time": "2026-11-27T02:37:54.176Z",
+        "type": "edit"
+      },
+      {
+        "author": "ARoseThorn",
+        "bot": false,
+        "bytesDelta": 225,
+        "time": "2026-11-27T02:37:28.868Z",
+        "type": "edit"
+      },
+      {
+        "author": "Zahrazamedahmedi",
+        "bot": false,
+        "bytesDelta": 281,
+        "time": "2026-11-27T02:12:32.509Z",
+        "type": "edit"
+      },
+      {
+        "author": "MaxLorax",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-27T01:17:48.902Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

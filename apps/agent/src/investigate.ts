@@ -14,6 +14,8 @@ export function costUsd(inputTokens: number, outputTokens: number): number {
   );
 }
 
+export type ToolRunner = typeof runTool;
+
 const client = new Anthropic();
 const MODEL = 'claude-haiku-5-5';
 const MAX_STEPS = 6;
@@ -150,6 +152,7 @@ export async function investigate(
   title: string,
   hours: number,
   usage: Usage,
+  run: ToolRunner = runTool,
 ) {
   const messages: Anthropic.MessageParam[] = [
     {
@@ -206,7 +209,7 @@ export async function investigate(
         if (block.type !== 'tool_use') continue;
         console.error(`  → ${block.name} ${JSON.stringify(block.input)}`);
         try {
-          const content = await runTool(
+          const content = await run(
             block.name,
             block.input as Record<string, unknown>,
             hours,

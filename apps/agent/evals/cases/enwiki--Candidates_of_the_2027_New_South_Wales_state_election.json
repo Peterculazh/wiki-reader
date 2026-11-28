@@ -1,0 +1,198 @@
+{
+  "wiki": "enwiki",
+  "title": "Candidates of the 2027 New South Wales state election",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:24.846Z",
+  "expected": ["single_author"],
+  "note": "Carmen the Third 21 of 25 edits (84%)",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:20.976Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Candidates of the 2027 New South Wales state election",
+    "hours": 12,
+    "summary": {
+      "authors": 3,
+      "botEdits": 0,
+      "bytesDelta": 4868,
+      "edits": 25
+    },
+    "edits": [
+      {
+        "author": "~2026-62244-81",
+        "bot": false,
+        "bytesDelta": 12,
+        "time": "2026-11-27T08:11:12.314Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": -34,
+        "time": "2026-11-27T03:52:35.733Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 147,
+        "time": "2026-11-27T03:36:57.218Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 1012,
+        "time": "2026-11-27T03:22:34.556Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 203,
+        "time": "2026-11-27T03:05:39.671Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 186,
+        "time": "2026-11-27T03:03:01.578Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 168,
+        "time": "2026-11-27T03:01:14.408Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 189,
+        "time": "2026-11-27T02:59:41.130Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 191,
+        "time": "2026-11-27T02:58:03.452Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 183,
+        "time": "2026-11-27T02:56:30.750Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 191,
+        "time": "2026-11-27T02:55:07.278Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 185,
+        "time": "2026-11-27T02:52:35.779Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 174,
+        "time": "2026-11-27T02:50:57.971Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 189,
+        "time": "2026-11-27T02:49:06.385Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 195,
+        "time": "2026-11-27T02:47:25.891Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 194,
+        "time": "2026-11-27T02:45:18.154Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 189,
+        "time": "2026-11-27T02:43:38.779Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 180,
+        "time": "2026-11-27T02:41:50.215Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 183,
+        "time": "2026-11-27T02:40:10.430Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 186,
+        "time": "2026-11-27T02:34:55.535Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 200,
+        "time": "2026-11-27T02:32:08.511Z",
+        "type": "edit"
+      },
+      {
+        "author": "Carmen the Third",
+        "bot": false,
+        "bytesDelta": 189,
+        "time": "2026-11-27T02:29:01.957Z",
+        "type": "edit"
+      },
+      {
+        "author": "CassowaryNQ",
+        "bot": false,
+        "bytesDelta": -8,
+        "time": "2026-11-27T02:12:38.272Z",
+        "type": "edit"
+      },
+      {
+        "author": "CassowaryNQ",
+        "bot": false,
+        "bytesDelta": 239,
+        "time": "2026-11-27T02:03:56.150Z",
+        "type": "edit"
+      },
+      {
+        "author": "CassowaryNQ",
+        "bot": false,
+        "bytesDelta": 125,
+        "time": "2026-11-27T01:59:22.076Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

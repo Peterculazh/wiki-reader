@@ -1,0 +1,373 @@
+{
+  "wiki": "enwiki",
+  "title": "Can This Love Be Translated?",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:25.372Z",
+  "expected": ["single_author", "unclear"],
+  "note": "all 50 listed edits by Preferwiki, but the list holds 50 of 80 and the summary says 2 authors",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:21.973Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Can This Love Be Translated?",
+    "hours": 12,
+    "summary": {
+      "authors": 2,
+      "botEdits": 0,
+      "bytesDelta": -233,
+      "edits": 80
+    },
+    "edits": [
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T12:31:08.783Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T12:14:57.260Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -230,
+        "time": "2026-11-27T12:07:35.332Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 107,
+        "time": "2026-11-27T11:47:13.870Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -74,
+        "time": "2026-11-27T11:40:40.609Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -177,
+        "time": "2026-11-27T11:25:11.039Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 4,
+        "time": "2026-11-27T11:01:00.550Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -2,
+        "time": "2026-11-27T10:59:58.462Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T10:52:10.579Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 194,
+        "time": "2026-11-27T10:50:26.831Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T10:46:31.428Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T10:40:37.887Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-27T10:34:17.207Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -181,
+        "time": "2026-11-27T10:13:58.590Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 28,
+        "time": "2026-11-27T10:11:31.937Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T10:09:25.842Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T10:08:41.656Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -19,
+        "time": "2026-11-27T10:05:58.335Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -29,
+        "time": "2026-11-27T10:00:50.122Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -4,
+        "time": "2026-11-27T09:57:27.028Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 5,
+        "time": "2026-11-27T09:55:01.712Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 67,
+        "time": "2026-11-27T09:52:49.610Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 14,
+        "time": "2026-11-27T09:47:51.999Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T09:45:18.310Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 16,
+        "time": "2026-11-27T09:42:10.041Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 35,
+        "time": "2026-11-27T09:38:55.640Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -92,
+        "time": "2026-11-27T09:33:06.384Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 29,
+        "time": "2026-11-27T09:18:10.646Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-27T09:10:34.343Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 112,
+        "time": "2026-11-27T09:07:59.780Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 9,
+        "time": "2026-11-27T08:49:36.368Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T08:48:44.693Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -92,
+        "time": "2026-11-27T08:47:08.586Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T08:39:09.002Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-27T08:38:10.918Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T08:37:08.829Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T08:36:06.267Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -112,
+        "time": "2026-11-27T08:31:19.278Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 74,
+        "time": "2026-11-27T08:28:08.025Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -14,
+        "time": "2026-11-27T08:16:19.556Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -2,
+        "time": "2026-11-27T08:14:06.835Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 74,
+        "time": "2026-11-27T08:12:10.441Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 14,
+        "time": "2026-11-27T08:09:58.284Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 4,
+        "time": "2026-11-27T08:06:09.854Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 9,
+        "time": "2026-11-27T08:05:02.541Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -19,
+        "time": "2026-11-27T07:59:25.761Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 551,
+        "time": "2026-11-27T07:56:47.736Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T07:46:15.281Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 31,
+        "time": "2026-11-27T07:44:07.984Z",
+        "type": "edit"
+      },
+      {
+        "author": "Preferwiki",
+        "bot": false,
+        "bytesDelta": 79,
+        "time": "2026-11-27T07:37:32.954Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

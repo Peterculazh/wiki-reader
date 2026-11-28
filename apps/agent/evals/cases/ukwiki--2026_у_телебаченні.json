@@ -1,0 +1,51 @@
+{
+  "wiki": "ukwiki",
+  "title": "2026 у телебаченні",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:25.195Z",
+  "expected": ["no_unusual_activity"],
+  "note": "4 edits, 3 authors",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:21.973Z",
+    "minutesBehind": 0,
+    "wiki": "ukwiki",
+    "title": "2026 у телебаченні",
+    "hours": 12,
+    "summary": {
+      "authors": 3,
+      "botEdits": 0,
+      "bytesDelta": 267,
+      "edits": 4
+    },
+    "edits": [
+      {
+        "author": "~2026-61674-47",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T09:01:33.190Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-61674-47",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T08:59:36.104Z",
+        "type": "edit"
+      },
+      {
+        "author": "Малявін Ярослав",
+        "bot": false,
+        "bytesDelta": 261,
+        "time": "2026-11-27T08:13:12.434Z",
+        "type": "edit"
+      },
+      {
+        "author": "Цьось",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-27T06:33:40.369Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

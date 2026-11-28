@@ -1,0 +1,198 @@
+{
+  "wiki": "enwiki",
+  "title": "Edward J. Stellwagen",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:24.674Z",
+  "expected": ["single_author", "unclear"],
+  "note": "PRRfan 64% of edits but 89% of added bytes; below the 80% line",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:20.976Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Edward J. Stellwagen",
+    "hours": 12,
+    "summary": {
+      "authors": 4,
+      "botEdits": 0,
+      "bytesDelta": 5933,
+      "edits": 25
+    },
+    "edits": [
+      {
+        "author": "Skof Witcher",
+        "bot": false,
+        "bytesDelta": 100,
+        "time": "2026-11-27T11:43:19.257Z",
+        "type": "edit"
+      },
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T07:05:23.009Z",
+        "type": "edit"
+      },
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 38,
+        "time": "2026-11-27T07:05:13.808Z",
+        "type": "edit"
+      },
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 30,
+        "time": "2026-11-27T07:04:42.740Z",
+        "type": "edit"
+      },
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 44,
+        "time": "2026-11-27T07:04:21.755Z",
+        "type": "edit"
+      },
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 25,
+        "time": "2026-11-27T07:04:00.724Z",
+        "type": "edit"
+      },
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 25,
+        "time": "2026-11-27T07:03:47.768Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 97,
+        "time": "2026-11-27T05:41:52.677Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 106,
+        "time": "2026-11-27T05:05:14.395Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 228,
+        "time": "2026-11-27T04:53:41.521Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 144,
+        "time": "2026-11-27T04:48:53.798Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 141,
+        "time": "2026-11-27T04:47:07.161Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 158,
+        "time": "2026-11-27T04:46:35.691Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 466,
+        "time": "2026-11-27T04:43:07.626Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 48,
+        "time": "2026-11-27T04:33:20.444Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 40,
+        "time": "2026-11-27T04:33:04.216Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 72,
+        "time": "2026-11-27T04:32:51.381Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 115,
+        "time": "2026-11-27T04:31:28.157Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 1330,
+        "time": "2026-11-27T04:29:14.756Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 365,
+        "time": "2026-11-27T04:09:02.421Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 211,
+        "time": "2026-11-27T04:05:45.991Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 1327,
+        "time": "2026-11-27T04:03:54.112Z",
+        "type": "edit"
+      },
+      {
+        "author": "1Ink",
+        "bot": false,
+        "bytesDelta": 102,
+        "time": "2026-11-27T03:46:27.090Z",
+        "type": "edit"
+      },
+      {
+        "author": "1Ink",
+        "bot": false,
+        "bytesDelta": 264,
+        "time": "2026-11-27T03:45:13.541Z",
+        "type": "edit"
+      },
+      {
+        "author": "PRRfan",
+        "bot": false,
+        "bytesDelta": 457,
+        "time": "2026-11-27T03:44:21.887Z",
+        "type": "new"
+      }
+    ]
+  }
+}

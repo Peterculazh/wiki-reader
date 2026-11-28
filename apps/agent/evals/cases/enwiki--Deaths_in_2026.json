@@ -1,0 +1,170 @@
+{
+  "wiki": "enwiki",
+  "title": "Deaths in 2026",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:24.507Z",
+  "expected": ["news_or_event"],
+  "note": "12 authors adding (+17/-4); normal for this list, but news_or_event by the definitions",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:20.976Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Deaths in 2026",
+    "hours": 12,
+    "summary": {
+      "authors": 12,
+      "botEdits": 0,
+      "bytesDelta": 3767,
+      "edits": 21
+    },
+    "edits": [
+      {
+        "author": "Rigg",
+        "bot": false,
+        "bytesDelta": 293,
+        "time": "2026-11-27T13:12:36.073Z",
+        "type": "edit"
+      },
+      {
+        "author": "Rigg",
+        "bot": false,
+        "bytesDelta": 414,
+        "time": "2026-11-27T13:04:10.764Z",
+        "type": "edit"
+      },
+      {
+        "author": "Marbe166",
+        "bot": false,
+        "bytesDelta": -18,
+        "time": "2026-11-27T12:59:45.217Z",
+        "type": "edit"
+      },
+      {
+        "author": "Darcourse",
+        "bot": false,
+        "bytesDelta": 22,
+        "time": "2026-11-27T12:58:46.741Z",
+        "type": "edit"
+      },
+      {
+        "author": "Rigg",
+        "bot": false,
+        "bytesDelta": 185,
+        "time": "2026-11-27T12:53:34.786Z",
+        "type": "edit"
+      },
+      {
+        "author": "Rigg",
+        "bot": false,
+        "bytesDelta": 256,
+        "time": "2026-11-27T12:45:47.677Z",
+        "type": "edit"
+      },
+      {
+        "author": "Folengo",
+        "bot": false,
+        "bytesDelta": 222,
+        "time": "2026-11-27T12:32:44.020Z",
+        "type": "edit"
+      },
+      {
+        "author": "Renewal6",
+        "bot": false,
+        "bytesDelta": -2,
+        "time": "2026-11-27T11:43:33.710Z",
+        "type": "edit"
+      },
+      {
+        "author": "Adelberta",
+        "bot": false,
+        "bytesDelta": 338,
+        "time": "2026-11-27T11:36:55.448Z",
+        "type": "edit"
+      },
+      {
+        "author": "Marbe166",
+        "bot": false,
+        "bytesDelta": 10,
+        "time": "2026-11-27T10:04:45.294Z",
+        "type": "edit"
+      },
+      {
+        "author": "Griffter12",
+        "bot": false,
+        "bytesDelta": 391,
+        "time": "2026-11-27T09:16:39.549Z",
+        "type": "edit"
+      },
+      {
+        "author": "Folengo",
+        "bot": false,
+        "bytesDelta": 105,
+        "time": "2026-11-27T09:04:38.236Z",
+        "type": "edit"
+      },
+      {
+        "author": "Folengo",
+        "bot": false,
+        "bytesDelta": 395,
+        "time": "2026-11-27T08:57:07.854Z",
+        "type": "edit"
+      },
+      {
+        "author": "Refsworldlee",
+        "bot": false,
+        "bytesDelta": 7,
+        "time": "2026-11-27T08:34:01.122Z",
+        "type": "edit"
+      },
+      {
+        "author": "Refsworldlee",
+        "bot": false,
+        "bytesDelta": -14,
+        "time": "2026-11-27T08:30:35.562Z",
+        "type": "edit"
+      },
+      {
+        "author": "Adelberta",
+        "bot": false,
+        "bytesDelta": 306,
+        "time": "2026-11-27T07:12:41.596Z",
+        "type": "edit"
+      },
+      {
+        "author": "Drewsky1211",
+        "bot": false,
+        "bytesDelta": 269,
+        "time": "2026-11-27T05:13:46.008Z",
+        "type": "edit"
+      },
+      {
+        "author": "Doc Strange",
+        "bot": false,
+        "bytesDelta": 171,
+        "time": "2026-11-27T03:41:04.761Z",
+        "type": "edit"
+      },
+      {
+        "author": "Renewal6",
+        "bot": false,
+        "bytesDelta": -3,
+        "time": "2026-11-27T02:31:49.922Z",
+        "type": "edit"
+      },
+      {
+        "author": "Editrite!",
+        "bot": false,
+        "bytesDelta": 21,
+        "time": "2026-11-27T01:45:49.768Z",
+        "type": "edit"
+      },
+      {
+        "author": "Svartner",
+        "bot": false,
+        "bytesDelta": 399,
+        "time": "2026-11-27T01:14:53.901Z",
+        "type": "edit"
+      }
+    ]
+  }
+}
