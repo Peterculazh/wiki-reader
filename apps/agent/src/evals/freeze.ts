@@ -8,7 +8,7 @@ import { callStats } from '../helper/callStats.ts';
 
 const HOURS = 12; // the digest window
 const LIMIT = 50; // what runTool asks for when the model leaves it out
-const CASES_DIR = 'apps/agent/evals/cases';
+const CASES_DIR = process.env.EVAL_CASES ?? 'apps/agent/evals/cases';
 
 await mkdir(CASES_DIR, { recursive: true });
 

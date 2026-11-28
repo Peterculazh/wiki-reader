@@ -15,7 +15,7 @@ import {
   type Usage,
 } from '../investigate.ts';
 
-const CASES_DIR = 'apps/agent/evals/cases';
+const CASES_DIR = process.env.EVAL_CASES ?? 'apps/agent/evals/cases';
 const RESULTS_DIR = 'apps/agent/evals/results';
 // The model answers a little differently every time: one run proves little
 const RUNS = Number(process.env.EVAL_RUNS ?? 3);

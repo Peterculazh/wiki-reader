@@ -1,0 +1,53 @@
+{
+  "wiki": "ukwiki",
+  "title": "Кіровоградська область",
+  "hours": 12,
+  "frozenAt": "2026-11-28T10:55:45.723Z",
+  "expected": [
+    "no_unusual_activity"
+  ],
+  "note": "4 edits, 3 authors",
+  "toolOutput": {
+    "dataUntil": "2026-11-28T10:55:39.391Z",
+    "minutesBehind": 0,
+    "wiki": "ukwiki",
+    "title": "Кіровоградська область",
+    "hours": 12,
+    "summary": {
+      "authors": 3,
+      "botEdits": 0,
+      "bytesDelta": 1699,
+      "edits": 4
+    },
+    "edits": [
+      {
+        "author": "~2026-62827-28",
+        "bot": false,
+        "bytesDelta": 839,
+        "time": "2026-11-28T09:53:36.457Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-62540-19",
+        "bot": false,
+        "bytesDelta": -298,
+        "time": "2026-11-28T09:21:10.407Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-62540-19",
+        "bot": false,
+        "bytesDelta": 1194,
+        "time": "2026-11-28T09:19:56.634Z",
+        "type": "edit"
+      },
+      {
+        "author": "Khodakov Pavel",
+        "bot": false,
+        "bytesDelta": -36,
+        "time": "2026-11-27T23:33:59.879Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "wiki": "enwiki",
+  "title": "Prehistoric human impacts on the environment",
+  "hours": 12,
+  "frozenAt": "2026-11-28T10:55:45.278Z",
+  "expected": [
+    "single_author"
+  ],
+  "note": "Noleander 14 of 17 edits (82%), just above the 80% line",
+  "toolOutput": {
+    "dataUntil": "2026-11-28T10:55:39.391Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Prehistoric human impacts on the environment",
+    "hours": 12,
+    "summary": {
+      "authors": 4,
+      "botEdits": 0,
+      "bytesDelta": 171,
+      "edits": 17
+    },
+    "edits": [
+      {
+        "author": "MSincccc",
+        "bot": false,
+        "bytesDelta": -4,
+        "time": "2026-11-28T06:16:45.806Z",
+        "type": "edit"
+      },
+      {
+        "author": "Arlo Barnes",
+        "bot": false,
+        "bytesDelta": 73,
+        "time": "2026-11-28T03:55:13.490Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-28T03:34:58.656Z",
+        "type": "edit"
+      },
+      {
+        "author": "FunkMonk",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-28T03:34:03.943Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-28T01:56:11.578Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": -53,
+        "time": "2026-11-28T01:52:16.509Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 8,
+        "time": "2026-11-28T01:47:56.685Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-28T01:41:23.531Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 64,
+        "time": "2026-11-28T01:40:05.804Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 7,
+        "time": "2026-11-28T01:38:37.199Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 11,
+        "time": "2026-11-28T01:36:03.152Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 12,
+        "time": "2026-11-28T01:26:52.850Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 12,
+        "time": "2026-11-28T01:24:56.177Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 11,
+        "time": "2026-11-28T01:23:50.983Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 11,
+        "time": "2026-11-28T01:23:07.732Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 9,
+        "time": "2026-11-28T01:20:57.111Z",
+        "type": "edit"
+      },
+      {
+        "author": "Noleander",
+        "bot": false,
+        "bytesDelta": 10,
+        "time": "2026-11-28T01:19:54.998Z",
+        "type": "edit"
+      }
+    ]
+  }
+}
