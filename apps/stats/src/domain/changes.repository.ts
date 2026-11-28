@@ -66,6 +66,14 @@ export type DataStatusRow = {
   minutes_behind: number | null;
 };
 
+export type TopAuthorRow = {
+  author: string;
+  bot: boolean;
+  edits: string;
+  bytes_delta: string;
+  share: string;
+};
+
 @Injectable()
 export class ChangesRepository {
   constructor(@Inject(DB_POOL) private readonly pool: Pool) {}
@@ -198,12 +206,30 @@ ORDER BY
    AND event_time >= now() - make_interval(hours => $3)
  ORDER BY event_time DESC
  LIMIT $4`;
+    const TOP_AUTHORS_SQL = `SELECT author,
+       bool_or(bot)                                           AS bot,
+       count(*)                                               AS edits,
+       COALESCE(sum(length_new - COALESCE(length_old, 0)), 0) AS bytes_delta,
+       round(count(*) / sum(count(*)) OVER (), 3)             AS share
+  FROM changes
+ WHERE wiki = $1
+   AND title = $2
+   AND type IN ('edit', 'new')
+   AND event_time >= now() - make_interval(hours => $3)
+ GROUP BY author
+ ORDER BY edits DESC, author
+ LIMIT 5`;
 
-    const [summary, edits] = await Promise.all([
+    const [summary, edits, topAuthors] = await Promise.all([
       this.pool.query<PageEditsSummaryRow>(SUMMARY_SQL, [wiki, title, hours]),
       this.pool.query<PageEditRow>(EDITS_SQL, [wiki, title, hours, limit]),
+      this.pool.query<TopAuthorRow>(TOP_AUTHORS_SQL, [wiki, title, hours]),
     ]);
-    return { summary: summary.rows[0], edits: edits.rows };
+    return {
+      summary: summary.rows[0],
+      edits: edits.rows,
+      topAuthors: topAuthors.rows,
+    };
   }
 
   async getDataStatus() {

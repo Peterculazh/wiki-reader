@@ -1,6 +1,7 @@
 import type {
   PageEditRow,
   PageEditsSummaryRow,
+  TopAuthorRow,
 } from '../../domain/changes.repository.js';
 
 export type GetPageEdits = {
@@ -12,6 +13,13 @@ export type GetPageEdits = {
     authors: number;
     botEdits: number;
     bytesDelta: number;
+    topAuthors: {
+      author: string;
+      edits: number;
+      share: number;
+      bytesDelta: number;
+      bot: boolean;
+    }[];
   };
   edits: {
     time: string;
@@ -28,6 +36,7 @@ export function toGetPageEdits(
   hours: number,
   summary: PageEditsSummaryRow,
   edits: PageEditRow[],
+  topAuthors: TopAuthorRow[],
 ): GetPageEdits {
   return {
     wiki,
@@ -38,6 +47,13 @@ export function toGetPageEdits(
       botEdits: Number(summary.bot_edits),
       bytesDelta: Number(summary.bytes_delta),
       edits: Number(summary.edits),
+      topAuthors: topAuthors.map((row) => ({
+        author: row.author,
+        edits: Number(row.edits),
+        share: Number(row.share),
+        bytesDelta: Number(row.bytes_delta),
+        bot: row.bot,
+      })),
     },
     edits: edits.map((item) => ({
       author: item.author,

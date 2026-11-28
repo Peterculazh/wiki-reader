@@ -393,7 +393,85 @@ describe('ChangesRepository', () => {
       expect(result).toEqual({
         summary: { edits: '0', authors: '0', bot_edits: '0', bytes_delta: '0' },
         edits: [],
+        topAuthors: [],
       });
+    });
+
+    it('Should rank the authors of every edit in the window, not only the listed ones', async () => {
+      const { edits, topAuthors } = await repo.getPageEdits(
+        'ukwiki',
+        'Київ',
+        24,
+        1,
+      );
+
+      expect(edits).toHaveLength(1);
+      expect(topAuthors).toEqual([
+        {
+          author: 'Andrii',
+          bot: false,
+          edits: '2',
+          bytes_delta: '400',
+          share: '0.400',
+        },
+        {
+          author: 'Bohdan',
+          bot: false,
+          edits: '1',
+          bytes_delta: '-300',
+          share: '0.200',
+        },
+        {
+          author: 'Chrystyna',
+          bot: false,
+          edits: '1',
+          bytes_delta: '800',
+          share: '0.200',
+        },
+        {
+          author: 'InternetArchiveBot',
+          bot: true,
+          edits: '1',
+          bytes_delta: '50',
+          share: '0.200',
+        },
+      ]);
+    });
+
+    it('Should rank only the authors within the requested hours', async () => {
+      const { topAuthors } = await repo.getPageEdits('ukwiki', 'Київ', 1, 20);
+
+      expect(
+        topAuthors.map((row) => [row.author, row.edits, row.share]),
+      ).toEqual([
+        ['Andrii', '2', '0.500'],
+        ['Bohdan', '1', '0.250'],
+        ['InternetArchiveBot', '1', '0.250'],
+      ]);
+    });
+
+    it('Should keep the top 5 authors, with shares of all edits', async () => {
+      const odesa = { wiki: 'ukwiki', title: 'Одеса' };
+      await repo.insertMany([
+        makeChange({ ...odesa, author: 'Anna', eventTime: minutesAgo(5) }),
+        ...['Anna', 'Borys', 'Vira', 'Halyna', 'Dmytro', 'Yevhen'].map(
+          (author, i) =>
+            makeChange({ ...odesa, author, eventTime: minutesAgo(10 + i) }),
+        ),
+      ]);
+
+      const { topAuthors } = await repo.getPageEdits('ukwiki', 'Одеса', 24, 20);
+
+      // 7 edits: Anna 2/7, everyone else 1/7; ties go by name, so Yevhen is out
+      expect(
+        topAuthors.map((row) => [row.author, row.edits, row.share]),
+      ).toEqual([
+        ['Anna', '2', '0.286'],
+        ['Borys', '1', '0.143'],
+        ['Dmytro', '1', '0.143'],
+        ['Halyna', '1', '0.143'],
+        ['Vira', '1', '0.143'],
+      ]);
     });
   });
 

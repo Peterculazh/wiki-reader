@@ -175,7 +175,28 @@ describe('Stats (e2e): POSITIVE', () => {
         wiki: 'ukwiki',
         title: 'Київ',
         hours: 2,
-        summary: { edits: 2, authors: 2, botEdits: 0, bytesDelta: -200 },
+        summary: {
+          edits: 2,
+          authors: 2,
+          botEdits: 0,
+          bytesDelta: -200,
+          topAuthors: [
+            {
+              author: 'Andrii',
+              edits: 1,
+              share: 0.5,
+              bytesDelta: 100,
+              bot: false,
+            },
+            {
+              author: 'Bohdan',
+              edits: 1,
+              share: 0.5,
+              bytesDelta: -300,
+              bot: false,
+            },
+          ],
+        },
         edits: [
           {
             time: newer,
@@ -227,6 +248,7 @@ describe('Stats (e2e): POSITIVE', () => {
         authors: 0,
         botEdits: 0,
         bytesDelta: 0,
+        topAuthors: [],
       });
       expect(res.body.edits).toEqual([]);
     });

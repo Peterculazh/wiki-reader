@@ -15,6 +15,7 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/apps/ingester/main",
     "lint": "oxlint src/ test/",
+    "typecheck": "npx tsc --noEmit -p apps/stats/tsconfig.app.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",

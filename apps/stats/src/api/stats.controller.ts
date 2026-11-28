@@ -69,14 +69,14 @@ export class StatsController {
   @Get('reports/page-edits')
   async getPageEdits(@Query() query: GetPageEditsQueryDTO) {
     const { wiki, title, hours, limit } = query;
-    const { edits, summary } = await this.statsService.getPageEdits(
+    const { edits, summary, topAuthors } = await this.statsService.getPageEdits(
       wiki,
       title,
       hours,
       limit,
     );
 
-    return toGetPageEdits(wiki, title, hours, summary, edits);
+    return toGetPageEdits(wiki, title, hours, summary, edits, topAuthors);
   }
 
   @Get('reports/status')
