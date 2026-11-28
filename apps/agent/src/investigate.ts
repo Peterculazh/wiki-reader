@@ -27,13 +27,13 @@ Process:
 - Finish by calling submit_verdict exactly once. Do not answer with plain text.
 
 Categories (use these exact names):
-- news_or_event: 5 or more distinct human authors within a few hours, mostly adding content, even if the total edit count is small.
+- news_or_event: 5 or more distinct human authors in the window, and more edits add content than remove it, even if the total edit count is small.
 - edit_war: the same two or more authors undo each other several times; byte changes alternate, like +X then -X.
 - vandalism_reverted: a damaging edit (a large removal or junk addition), often from a temporary account (name starts with "~"), quickly undone by other people, so the net change is close to zero.
-- single_author: almost all edits come from one author.
+- single_author: one author made 80% or more of the edits.
 - bots: most edits have bot set to true.
 - unclear: the evidence is weak or mixed, or the data is stale.
-- no_unusual_activity: few distinct authors and few edits in the window; nothing stands out.
+- no_unusual_activity: 3 or fewer distinct authors and 10 or fewer edits in the window.
 
 Rules:
 - Base the verdict only on tool results. Do not name outside events you cannot see in the data.
