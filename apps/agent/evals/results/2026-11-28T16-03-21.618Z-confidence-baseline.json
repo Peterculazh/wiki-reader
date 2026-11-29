@@ -1,0 +1,177 @@
+{
+  "label": "confidence-baseline",
+  "runs": 3,
+  "summary": {
+    "accuracy": 1,
+    "correctRuns": 24,
+    "totalRuns": 24,
+    "stableCases": 8,
+    "confidenceStableCases": 7,
+    "calibrationIssues": [],
+    "cases": 8,
+    "offScriptToolCalls": 0,
+    "costUsd": 0.024071
+  },
+  "results": [
+    {
+      "name": "enwiki:Alpöge's proof of the Riemann hypothesis",
+      "expected": [
+        "unclear"
+      ],
+      "runs": [
+        {
+          "category": "unclear",
+          "confidence": "low"
+        },
+        {
+          "category": "unclear",
+          "confidence": "low"
+        },
+        {
+          "category": "unclear",
+          "confidence": "low"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Andrea Stewart-Cousins",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Bronson Reed",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Flag of Ukraine",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "medium"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Hurricane Katrina",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Konstantin Lifschitz",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Prehistoric human impacts on the environment",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "ukwiki:Кіровоградська область",
+      "expected": [
+        "no_unusual_activity"
+      ],
+      "runs": [
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}

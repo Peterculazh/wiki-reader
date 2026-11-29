@@ -1,0 +1,328 @@
+{
+  "wiki": "enwiki",
+  "title": "Konstantin Lifschitz",
+  "hours": 12,
+  "frozenAt": "2026-11-28T10:55:44.875Z",
+  "expected": [
+    "news_or_event"
+  ],
+  "note": "6 authors, more adding (+26/-10), +4863 bytes; two main authors with 47% and 34%",
+  "toolOutput": {
+    "dataUntil": "2026-11-28T10:55:39.391Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Konstantin Lifschitz",
+    "hours": 12,
+    "summary": {
+      "authors": 6,
+      "botEdits": 0,
+      "bytesDelta": 4863,
+      "edits": 38,
+      "topAuthors": [
+        {
+          "author": "Grimes2",
+          "edits": 18,
+          "share": 0.474,
+          "bytesDelta": 2679,
+          "bot": false
+        },
+        {
+          "author": "Gerda Arendt",
+          "edits": 13,
+          "share": 0.342,
+          "bytesDelta": 2068,
+          "bot": false
+        },
+        {
+          "author": "Editrite!",
+          "edits": 4,
+          "share": 0.105,
+          "bytesDelta": 25,
+          "bot": false
+        },
+        {
+          "author": "Blythwood",
+          "edits": 1,
+          "share": 0.026,
+          "bytesDelta": 0,
+          "bot": false
+        },
+        {
+          "author": "ClarkBurbank",
+          "edits": 1,
+          "share": 0.026,
+          "bytesDelta": 78,
+          "bot": false
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": -82,
+        "time": "2026-11-28T10:52:25.902Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 546,
+        "time": "2026-11-28T10:50:14.916Z",
+        "type": "edit"
+      },
+      {
+        "author": "ClarkBurbank",
+        "bot": false,
+        "bytesDelta": 78,
+        "time": "2026-11-28T10:44:38.136Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 28,
+        "time": "2026-11-28T10:41:50.753Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 406,
+        "time": "2026-11-28T10:36:10.048Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 28,
+        "time": "2026-11-28T10:17:30.886Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 85,
+        "time": "2026-11-28T10:13:44.485Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": -31,
+        "time": "2026-11-28T10:10:03.659Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 187,
+        "time": "2026-11-28T10:05:50.017Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 1552,
+        "time": "2026-11-28T09:55:28.789Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": -1027,
+        "time": "2026-11-28T09:26:42.398Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 407,
+        "time": "2026-11-28T08:36:41.265Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": -31,
+        "time": "2026-11-28T08:25:35.324Z",
+        "type": "edit"
+      },
+      {
+        "author": "Gerda Arendt",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-28T08:14:59.140Z",
+        "type": "edit"
+      },
+      {
+        "author": "Blythwood",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-28T01:54:13.795Z",
+        "type": "edit"
+      },
+      {
+        "author": "Epikoros",
+        "bot": false,
+        "bytesDelta": 13,
+        "time": "2026-11-28T01:52:51.961Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-28T01:04:18.719Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 385,
+        "time": "2026-11-28T01:02:14.326Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 231,
+        "time": "2026-11-28T00:55:43.008Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 234,
+        "time": "2026-11-28T00:49:02.783Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": -13,
+        "time": "2026-11-28T00:45:51.998Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": -2,
+        "time": "2026-11-28T00:42:46.592Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 142,
+        "time": "2026-11-28T00:42:06.016Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 173,
+        "time": "2026-11-28T00:35:48.166Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 228,
+        "time": "2026-11-28T00:34:17.421Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": -342,
+        "time": "2026-11-28T00:31:19.846Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 361,
+        "time": "2026-11-28T00:29:15.800Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 211,
+        "time": "2026-11-28T00:24:51.054Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": -16,
+        "time": "2026-11-28T00:19:17.466Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 251,
+        "time": "2026-11-28T00:18:38.259Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 360,
+        "time": "2026-11-28T00:15:29.247Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 37,
+        "time": "2026-11-28T00:08:11.453Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 226,
+        "time": "2026-11-28T00:00:58.058Z",
+        "type": "edit"
+      },
+      {
+        "author": "Grimes2",
+        "bot": false,
+        "bytesDelta": 212,
+        "time": "2026-11-27T23:55:36.844Z",
+        "type": "edit"
+      },
+      {
+        "author": "Editrite!",
+        "bot": false,
+        "bytesDelta": 26,
+        "time": "2026-11-27T23:52:44.200Z",
+        "type": "edit"
+      },
+      {
+        "author": "Editrite!",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T23:49:53.422Z",
+        "type": "edit"
+      },
+      {
+        "author": "Editrite!",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T23:48:00.324Z",
+        "type": "edit"
+      },
+      {
+        "author": "Editrite!",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T23:41:07.811Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

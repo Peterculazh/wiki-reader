@@ -1,0 +1,371 @@
+{
+  "wiki": "enwiki",
+  "title": "2026 New Zealand general election",
+  "hours": 12,
+  "frozenAt": "2026-11-27T12:59:21.606Z",
+  "expected": [
+    "news_or_event",
+    "unclear"
+  ],
+  "note": "21 author, most active 01–05 UTC; adds and removes equally (+19/-20), net -1206 from two large removals",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T12:59:17.365Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "2026 New Zealand general election",
+    "hours": 12,
+    "summary": {
+      "authors": 21,
+      "botEdits": 0,
+      "bytesDelta": -1206,
+      "edits": 44,
+      "topAuthors": [
+        {
+          "author": "Dhantegge",
+          "edits": 11,
+          "share": 0.25,
+          "bytesDelta": 3015,
+          "bot": false
+        },
+        {
+          "author": "TheLoyalOrder",
+          "edits": 4,
+          "share": 0.091,
+          "bytesDelta": -121,
+          "bot": false
+        },
+        {
+          "author": "Nurg",
+          "edits": 3,
+          "share": 0.068,
+          "bytesDelta": -2706,
+          "bot": false
+        },
+        {
+          "author": "Shaun135",
+          "edits": 3,
+          "share": 0.068,
+          "bytesDelta": 63,
+          "bot": false
+        },
+        {
+          "author": "Davide King",
+          "edits": 2,
+          "share": 0.045,
+          "bytesDelta": -93,
+          "bot": false
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "Nurg",
+        "bot": false,
+        "bytesDelta": -2652,
+        "time": "2026-11-27T10:32:16.723Z",
+        "type": "edit"
+      },
+      {
+        "author": "1keyhole",
+        "bot": false,
+        "bytesDelta": 33,
+        "time": "2026-11-27T09:11:35.157Z",
+        "type": "edit"
+      },
+      {
+        "author": "DadaNeem",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-27T06:29:20.158Z",
+        "type": "edit"
+      },
+      {
+        "author": "Borgenland",
+        "bot": false,
+        "bytesDelta": -41,
+        "time": "2026-11-27T05:40:31.996Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-47549-96",
+        "bot": false,
+        "bytesDelta": 41,
+        "time": "2026-11-27T05:36:20.153Z",
+        "type": "edit"
+      },
+      {
+        "author": "TheLoyalOrder",
+        "bot": false,
+        "bytesDelta": -22,
+        "time": "2026-11-27T04:51:18.662Z",
+        "type": "edit"
+      },
+      {
+        "author": "Kanayoko",
+        "bot": false,
+        "bytesDelta": 22,
+        "time": "2026-11-27T04:50:45.303Z",
+        "type": "edit"
+      },
+      {
+        "author": "TheLoyalOrder",
+        "bot": false,
+        "bytesDelta": -22,
+        "time": "2026-11-27T04:48:19.378Z",
+        "type": "edit"
+      },
+      {
+        "author": "Nurg",
+        "bot": false,
+        "bytesDelta": -8,
+        "time": "2026-11-27T04:46:22.050Z",
+        "type": "edit"
+      },
+      {
+        "author": "Kanayoko",
+        "bot": false,
+        "bytesDelta": 22,
+        "time": "2026-11-27T04:46:01.669Z",
+        "type": "edit"
+      },
+      {
+        "author": "Nurg",
+        "bot": false,
+        "bytesDelta": -46,
+        "time": "2026-11-27T04:40:26.984Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T04:29:39.751Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -94,
+        "time": "2026-11-27T04:12:33.380Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-57247-47",
+        "bot": false,
+        "bytesDelta": -10,
+        "time": "2026-11-27T04:08:07.477Z",
+        "type": "edit"
+      },
+      {
+        "author": "Orangesclub",
+        "bot": false,
+        "bytesDelta": -23,
+        "time": "2026-11-27T04:06:24.092Z",
+        "type": "edit"
+      },
+      {
+        "author": "Qwerty123M",
+        "bot": false,
+        "bytesDelta": -7,
+        "time": "2026-11-27T03:40:36.082Z",
+        "type": "edit"
+      },
+      {
+        "author": "LukePolitics",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T03:36:55.106Z",
+        "type": "edit"
+      },
+      {
+        "author": "Qwerty123M",
+        "bot": false,
+        "bytesDelta": -59,
+        "time": "2026-11-27T03:29:45.192Z",
+        "type": "edit"
+      },
+      {
+        "author": "Kiwiz1338",
+        "bot": false,
+        "bytesDelta": -2,
+        "time": "2026-11-27T03:25:25.114Z",
+        "type": "edit"
+      },
+      {
+        "author": "Koro Neil",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T03:04:03.886Z",
+        "type": "edit"
+      },
+      {
+        "author": "TheLoyalOrder",
+        "bot": false,
+        "bytesDelta": -65,
+        "time": "2026-11-27T03:00:11.631Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 65,
+        "time": "2026-11-27T02:52:43.142Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 57,
+        "time": "2026-11-27T02:26:35.762Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-27T02:24:46.003Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 409,
+        "time": "2026-11-27T02:23:46.829Z",
+        "type": "edit"
+      },
+      {
+        "author": "Shaun135",
+        "bot": false,
+        "bytesDelta": 61,
+        "time": "2026-11-27T02:18:16.282Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 29,
+        "time": "2026-11-27T02:14:47.660Z",
+        "type": "edit"
+      },
+      {
+        "author": "TheLoyalOrder",
+        "bot": false,
+        "bytesDelta": -12,
+        "time": "2026-11-27T02:14:28.721Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 555,
+        "time": "2026-11-27T02:10:32.831Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 1597,
+        "time": "2026-11-27T02:05:15.485Z",
+        "type": "edit"
+      },
+      {
+        "author": "Nixinova",
+        "bot": false,
+        "bytesDelta": -82,
+        "time": "2026-11-27T01:53:18.289Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 53,
+        "time": "2026-11-27T01:48:53.528Z",
+        "type": "edit"
+      },
+      {
+        "author": "Kiwiz1338",
+        "bot": false,
+        "bytesDelta": -3,
+        "time": "2026-11-27T01:48:48.222Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": -12,
+        "time": "2026-11-27T01:47:35.085Z",
+        "type": "edit"
+      },
+      {
+        "author": "Orangesclub",
+        "bot": false,
+        "bytesDelta": -20,
+        "time": "2026-11-27T01:41:17.442Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-59265-14",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T01:32:36.642Z",
+        "type": "edit"
+      },
+      {
+        "author": "Twotwofourtysix",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T01:30:03.378Z",
+        "type": "edit"
+      },
+      {
+        "author": "SimonMysterious",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T01:28:44.135Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 174,
+        "time": "2026-11-27T01:27:52.818Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dhantegge",
+        "bot": false,
+        "bytesDelta": 82,
+        "time": "2026-11-27T01:22:10.871Z",
+        "type": "edit"
+      },
+      {
+        "author": "SimonMysterious",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T01:20:55.436Z",
+        "type": "edit"
+      },
+      {
+        "author": "VegetableVedo",
+        "bot": false,
+        "bytesDelta": -1236,
+        "time": "2026-11-27T01:16:57.749Z",
+        "type": "edit"
+      },
+      {
+        "author": "Shaun135",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T01:10:34.563Z",
+        "type": "edit"
+      },
+      {
+        "author": "Shaun135",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T01:09:36.317Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

@@ -8,11 +8,12 @@ import { InMemoryKafka, overrideKafka } from '@app/kafka/testing';
 import { StatsModule } from '../../src/stats.module.js';
 import { configureApp } from '../../src/configure-app.js';
 import { startTestDatabase } from '../postgres.js';
-import { makeChange, makeEditEvent } from '../fixtures.js';
+import { makeChange, makeEditEvent, makeDigest } from '../fixtures.js';
 import {
   type ChangeCreate,
   ChangesRepository,
 } from '../../src/domain/changes.repository.js';
+import { DigestRepository } from '../../src/domain/digest.repository.js';
 
 function minutesAgo(minutes: number): string {
   return new Date(Date.now() - minutes * 60_000).toISOString();
@@ -46,7 +47,7 @@ describe('Stats (e2e): POSITIVE', () => {
   });
 
   beforeEach(async () => {
-    await db.pool.query('TRUNCATE changes');
+    await db.pool.query('TRUNCATE changes, digests');
   });
 
   async function waitForStoredChanges(count: number) {
@@ -174,7 +175,28 @@ describe('Stats (e2e): POSITIVE', () => {
         wiki: 'ukwiki',
         title: 'Київ',
         hours: 2,
-        summary: { edits: 2, authors: 2, botEdits: 0, bytesDelta: -200 },
+        summary: {
+          edits: 2,
+          authors: 2,
+          botEdits: 0,
+          bytesDelta: -200,
+          topAuthors: [
+            {
+              author: 'Andrii',
+              edits: 1,
+              share: 0.5,
+              bytesDelta: 100,
+              bot: false,
+            },
+            {
+              author: 'Bohdan',
+              edits: 1,
+              share: 0.5,
+              bytesDelta: -300,
+              bot: false,
+            },
+          ],
+        },
         edits: [
           {
             time: newer,
@@ -226,6 +248,7 @@ describe('Stats (e2e): POSITIVE', () => {
         authors: 0,
         botEdits: 0,
         bytesDelta: 0,
+        topAuthors: [],
       });
       expect(res.body.edits).toEqual([]);
     });
@@ -252,6 +275,66 @@ describe('Stats (e2e): POSITIVE', () => {
         .expect(200);
 
       expect(res.body).toEqual({ dataUntil: null, minutesBehind: null });
+    });
+  });
+
+  describe('GET /reports/digests/latest', () => {
+    it('Should return 404 when there is no digest yet', async () => {
+      await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(404);
+    });
+
+    it('Should return the latest digest in camelCase', async () => {
+      const digest = makeDigest();
+      await new DigestRepository(db.pool).save(digest);
+
+      const res = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(res.body).toEqual({
+        id: expect.any(String),
+        generatedAt: '2026-11-24T16:29:28.443Z',
+        hours: 12,
+        wikis: ['ukwiki', 'enwiki'],
+        dataUntil: '2026-11-24T16:28:56.675Z',
+        skippedPages: 81,
+        costUsd: 0.005253,
+        items: digest.items,
+      });
+    });
+  });
+
+  describe('POST /reports/digests', () => {
+    it('Should save a digest that GET latest then returns', async () => {
+      const digest = makeDigest();
+
+      const created = await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(digest)
+        .expect(201);
+
+      expect(created.body).toEqual({ id: expect.any(String) });
+
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(latest.body).toEqual({ id: created.body.id, ...digest });
+    });
+
+    it('Should save a digest without dataUntil', async () => {
+      await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(makeDigest({ dataUntil: null }))
+        .expect(201);
+
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(latest.body.dataUntil).toBeNull();
     });
   });
 });

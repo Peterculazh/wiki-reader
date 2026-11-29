@@ -1,0 +1,136 @@
+# agent
+
+An LLM agent on the Claude API that explains what is going on with the busiest Wikipedia pages. It reads data only through the [stats](../stats) API, picks a category for each page with evidence from the numbers, and stores a digest that the dashboard shows in its "AI digest" card.
+
+Plain Node 24 scripts, outside the Nest monorepo and with no build step: Node strips the TypeScript types itself. That is why imports end in `.ts` and types come in with `import type` (`erasableSyntaxOnly` in [tsconfig.json](tsconfig.json)).
+
+## What a digest run does
+
+```
+digest.ts
+  ├─ GET /reports/status        data more than 60 minutes behind: skip the run
+  ├─ GET /reports/top-pages     the 50 busiest pages per wiki in the last 12 hours
+  ├─ keep pages with 3+ authors one person's edits aren't worth an LLM call
+  ├─ investigate() per page     Claude Haiku, up to 6 steps:
+  │    get_page_edits           GET /reports/page-edits
+  │    submit_verdict           category, confidence, summary, evidence
+  └─ POST /reports/digests      stats stores it, the dashboard shows the latest one
+                                stats didn't take it: written to digests/<time>.json
+```
+
+A run of 3 pages per wiki costs well under a cent; the agent prints the token count and the cost of every investigation.
+
+## Run it
+
+stats has to be running with fresh data, so the ingester and Kafka too. The key goes in the root `.env`, which git ignores.
+
+```bash
+# The digest: prints it and stores it in stats
+node --env-file=.env apps/agent/src/digest.ts
+
+# One page over the last 24 hours, prints the verdict
+node --env-file=.env apps/agent/src/main.ts ukwiki "Київ"
+```
+
+| Variable            | Default                 | What it does                                  |
+| ------------------- | ----------------------- | --------------------------------------------- |
+| `ANTHROPIC_API_KEY` |                         | Claude API key                                |
+| `STATS_URL`         | `http://localhost:3005` | Where the stats API is                        |
+| `AGENT_WIKIS`       | `ukwiki,enwiki`         | Wikis the digest covers                       |
+| `DIGEST_SIZE`       | `3`                     | Pages investigated per wiki                   |
+| `MIN_AUTHORS`       | `3`                     | Pages with fewer distinct authors are skipped |
+
+If stats doesn't accept the digest, the run writes it to `digests/` (git-ignored) and exits with code 1: the LLM calls are already paid for, so the result must not be lost.
+
+## How the agent works
+
+[investigate.ts](src/investigate.ts) runs a plain tool-use loop: it sends the conversation, runs every tool call the model makes, answers with a `tool_result` under the same id, and stops when the model calls `submit_verdict`.
+
+- **The verdict is a tool call.** `submit_verdict` has `strict: true` and `additionalProperties: false`, so the category is always one of the seven and `evidence` is always an array. A plain-text answer gets a nudge to call it; no verdict after 6 steps is an error, and the digest keeps it as that page's `error`.
+- **Code decides what code can decide.** The window and the number of listed edits default in code (the task's window, 50 edits), not in the prompt. The 3-author filter and the stale-data guard run before any LLM call.
+- **Counting happens in SQL.** `get_page_edits` returns `summary.topAuthors`: the 5 authors with the most edits in the whole window and their share of all edits. The model used to count authors in the edit list, which stops at 50 edits, and got it slightly wrong.
+- **Tool results are data.** The prompt says so, ahead of sending edit comments, which anyone on Wikipedia can write.
+
+The categories, with the thresholds the evals below settled on:
+
+| Category              | When                                                                             |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `news_or_event`       | 5 or more distinct human authors, and more edits add content than remove it      |
+| `single_author`       | one author made 80% or more of the edits                                         |
+| `no_unusual_activity` | 3 or fewer authors and 10 or fewer edits                                         |
+| `edit_war`            | the same authors undo each other several times, bytes alternate like +X, then -X |
+| `vandalism_reverted`  | a damaging edit, often from a temporary account, quickly undone by other people  |
+| `bots`                | most edits come from bots                                                        |
+| `unclear`             | weak or mixed evidence, or data more than 60 minutes behind                      |
+
+## Tests
+
+```bash
+npm test -- apps/agent
+```
+
+`runTool` fills in the window and the limit when the model leaves them out. The loop returns the verdict after a tool call, nudges after a plain-text answer and gives up after 6 steps. The loop tests run against a fake Anthropic client: no API calls and no key needed.
+
+## Evals (prompt evaluation)
+
+Evals are automated tests for the agent's answers: a fixed set of cases with labeled answers, replayed after every change to the prompt, the tools or the model. A unit test checks an exact value, but here the model answers a little differently every time, and "right" is a judgment. So a change is judged by how often the verdicts match the labels and how stable they are across runs, not by one example.
+
+| Path                                                         | What it is                                                       |
+| ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [evals/cases](evals/cases)                                   | 11 cases the prompt is tuned on                                  |
+| [evals/holdout](evals/holdout)                               | 8 more, labeled before their first run and never used for tuning |
+| [evals/results](evals/results)                               | One JSON report per run, named after its label                   |
+| [src/evals/freeze.ts](src/evals/freeze.ts)                   | Saves what `get_page_edits` returns right now                    |
+| [src/evals/run.ts](src/evals/run.ts)                         | Replays the cases with the real model                            |
+| [src/evals/add-top-authors.ts](src/evals/add-top-authors.ts) | One-off migration of the frozen cases, see below                 |
+
+### Freeze
+
+```bash
+node apps/agent/src/evals/freeze.ts "enwiki:Coffee" "ukwiki:Київ"
+```
+
+The stats windows end at the current time, so tomorrow the same request returns other edits. A frozen case keeps the exact tool output, so two runs differ only because of the model or our change. The script refuses stale data and never overwrites a case, so a label can't be lost. `EVAL_CASES` picks the folder (`apps/agent/evals/holdout` for the held-out set).
+
+### Label
+
+In each file, `expected` lists every category a careful person would accept for that data alone, and `note` says why. The labels follow the thresholds in the table above. A case close to a line gets two categories, one of them `unclear`.
+
+### Run
+
+```bash
+node --env-file=.env apps/agent/src/evals/run.ts
+```
+
+`EVAL_LABEL` names the report, `EVAL_RUNS` sets the runs per case (3 by default), `EVAL_CASES` picks the folder. `get_page_edits` answers from the frozen file; a call for another window gets an error and counts as "off-script". The step-by-step log goes to stderr (`2> $null` in PowerShell hides it). The report shows:
+
+- **accuracy**: runs whose category is among the expected ones;
+- **stable cases**: the same category in every run;
+- **confidence stable**: the same confidence in every run;
+- **calibration issues**: `high` on a case labeled with two categories, or `low` on a clear one;
+- **off-script tool calls** and the **cost** (about $0.03 for the 11 cases × 3 runs).
+
+### When the tool's output changes
+
+Frozen cases keep the shape the API had when they were saved, and the same window can't be fetched again. When `page-edits` got `topAuthors`, [add-top-authors.ts](src/evals/add-top-authors.ts) asked Postgres for the window each case was frozen in, checked that the edit and author counts still matched the frozen ones, and only then added the field.
+
+### Results so far
+
+| Report                | What changed                                          | Cases (11 × 3)                          | Holdout (8 × 3)                     |
+| --------------------- | ----------------------------------------------------- | --------------------------------------- | ----------------------------------- |
+| `baseline`            |                                                       | 85%, 9/11 stable                        |                                     |
+| `thresholds`          | Numbers instead of "almost all", "few", "a few hours" | 100%, 11/11 stable                      | 100%, 8/8 stable                    |
+| `top-authors-data`    | `topAuthors` in the tool output, prompt unchanged     | 100%, 11/11 stable                      | 100%, 8/8 stable                    |
+| `top-authors-prompt`  | The prompt points at `summary.topAuthors`             | 100%, 10/11 stable                      | 100%, 8/8 stable                    |
+| `confidence-baseline` | Confidence checks in the report                       | 100%, 11/11; confidence 10/11, 0 issues | 100%, 8/8; confidence 7/8, 0 issues |
+
+What they show:
+
+- **Vague words were the main source of instability.** With "almost all" and "a few hours", Grand Theft Auto VI got three different categories in three runs; with numeric thresholds it got the same one every time.
+- **The data helped, the prompt hint didn't.** With exact shares from SQL, "Can This Love Be Translated?" (80 edits, 50 of them listed) went from medium, medium, low to high three times, before the prompt mentioned the new field. Pointing the prompt at it added nothing measurable beyond run-to-run noise.
+- **Confidence was left as it is.** It is low on borderline cases and medium or high on clear ones; what moves is high versus medium on clear cases. Exact thresholds would turn it into a formula, and a formula belongs in code, not in the model.
+
+### Limits
+
+- 19 cases in all, and none yet for `edit_war`, `vandalism_reverted` or `bots`.
+- The labels follow the same thresholds as the prompt. The holdout shows that the model applies them consistently to new data, not that they are what a reader wants: steady edits by many people on a popular article, like "Mass media", count as `news_or_event`.

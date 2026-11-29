@@ -1,0 +1,300 @@
+{
+  "wiki": "enwiki",
+  "title": "Andrea Stewart-Cousins",
+  "hours": 12,
+  "frozenAt": "2026-11-28T10:55:44.463Z",
+  "expected": [
+    "news_or_event"
+  ],
+  "note": "14 authors, more adding (+18/-13), +8740 bytes; small reverts on the side",
+  "toolOutput": {
+    "dataUntil": "2026-11-28T10:55:38.113Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Andrea Stewart-Cousins",
+    "hours": 12,
+    "summary": {
+      "authors": 14,
+      "botEdits": 0,
+      "bytesDelta": 8740,
+      "edits": 34,
+      "topAuthors": [
+        {
+          "author": "Strattonsmith",
+          "edits": 10,
+          "share": 0.294,
+          "bytesDelta": 37,
+          "bot": false
+        },
+        {
+          "author": "~2026-55786-57",
+          "edits": 5,
+          "share": 0.147,
+          "bytesDelta": -356,
+          "bot": false
+        },
+        {
+          "author": "~2026-60083-86",
+          "edits": 5,
+          "share": 0.147,
+          "bytesDelta": 8,
+          "bot": false
+        },
+        {
+          "author": "TDKR Chicago 101",
+          "edits": 3,
+          "share": 0.088,
+          "bytesDelta": 435,
+          "bot": false
+        },
+        {
+          "author": "Monkeysoap",
+          "edits": 2,
+          "share": 0.059,
+          "bytesDelta": -166,
+          "bot": false
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "CAWylie",
+        "bot": false,
+        "bytesDelta": -17,
+        "time": "2026-11-28T08:24:03.622Z",
+        "type": "edit"
+      },
+      {
+        "author": "TDKR Chicago 101",
+        "bot": false,
+        "bytesDelta": 136,
+        "time": "2026-11-28T06:38:48.880Z",
+        "type": "edit"
+      },
+      {
+        "author": "TDKR Chicago 101",
+        "bot": false,
+        "bytesDelta": 71,
+        "time": "2026-11-28T06:36:37.753Z",
+        "type": "edit"
+      },
+      {
+        "author": "TDKR Chicago 101",
+        "bot": false,
+        "bytesDelta": 228,
+        "time": "2026-11-28T06:35:34.189Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 7,
+        "time": "2026-11-28T06:27:32.760Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-28T06:24:47.556Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-28T06:18:50.691Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-28T06:13:54.532Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-28T06:12:21.007Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 5,
+        "time": "2026-11-28T06:09:15.769Z",
+        "type": "edit"
+      },
+      {
+        "author": "Therequiembellishere",
+        "bot": false,
+        "bytesDelta": -3,
+        "time": "2026-11-28T06:01:04.228Z",
+        "type": "edit"
+      },
+      {
+        "author": "Another Believer",
+        "bot": false,
+        "bytesDelta": 8719,
+        "time": "2026-11-28T05:20:05.679Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 4,
+        "time": "2026-11-28T04:56:56.258Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": -4,
+        "time": "2026-11-28T04:53:56.594Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 8,
+        "time": "2026-11-28T04:53:23.909Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-55786-57",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-28T04:14:31.582Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-55786-57",
+        "bot": false,
+        "bytesDelta": 187,
+        "time": "2026-11-28T04:12:24.653Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-55786-57",
+        "bot": false,
+        "bytesDelta": -205,
+        "time": "2026-11-28T04:03:03.216Z",
+        "type": "edit"
+      },
+      {
+        "author": "Borgenland",
+        "bot": false,
+        "bytesDelta": -7,
+        "time": "2026-11-28T04:01:20.197Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-55786-57",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-28T03:40:50.786Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-55786-57",
+        "bot": false,
+        "bytesDelta": -337,
+        "time": "2026-11-28T03:40:09.548Z",
+        "type": "edit"
+      },
+      {
+        "author": "Strattonsmith",
+        "bot": false,
+        "bytesDelta": 7,
+        "time": "2026-11-28T03:38:45.071Z",
+        "type": "edit"
+      },
+      {
+        "author": "Archdork110",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-28T02:38:52.205Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-60083-86",
+        "bot": false,
+        "bytesDelta": 18,
+        "time": "2026-11-28T02:14:11.236Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-60083-86",
+        "bot": false,
+        "bytesDelta": -18,
+        "time": "2026-11-28T02:12:59.998Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-60083-86",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-28T02:12:36.415Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-60083-86",
+        "bot": false,
+        "bytesDelta": -8,
+        "time": "2026-11-28T02:12:16.900Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-60083-86",
+        "bot": false,
+        "bytesDelta": 17,
+        "time": "2026-11-28T02:02:12.480Z",
+        "type": "edit"
+      },
+      {
+        "author": "GardenCosmos",
+        "bot": false,
+        "bytesDelta": 39,
+        "time": "2026-11-28T01:35:49.366Z",
+        "type": "edit"
+      },
+      {
+        "author": "Monkeysoap",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-28T00:22:27.582Z",
+        "type": "edit"
+      },
+      {
+        "author": "Monkeysoap",
+        "bot": false,
+        "bytesDelta": -167,
+        "time": "2026-11-28T00:17:48.003Z",
+        "type": "edit"
+      },
+      {
+        "author": "A. Randomdude0000",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T23:49:01.221Z",
+        "type": "edit"
+      },
+      {
+        "author": "Farolif",
+        "bot": false,
+        "bytesDelta": 25,
+        "time": "2026-11-27T23:39:06.800Z",
+        "type": "edit"
+      },
+      {
+        "author": "Barbarbarty",
+        "bot": false,
+        "bytesDelta": 26,
+        "time": "2026-11-27T23:12:00.158Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

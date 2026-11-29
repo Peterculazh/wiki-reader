@@ -1,0 +1,363 @@
+{
+  "wiki": "enwiki",
+  "title": "Grand Theft Auto VI",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:24.141Z",
+  "expected": [
+    "news_or_event"
+  ],
+  "note": "11 authors, +18640 bytes; Davide King 56% of edits, not almost all",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:18.987Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Grand Theft Auto VI",
+    "hours": 12,
+    "summary": {
+      "authors": 11,
+      "botEdits": 0,
+      "bytesDelta": 18640,
+      "edits": 43,
+      "topAuthors": [
+        {
+          "author": "Davide King",
+          "edits": 24,
+          "share": 0.558,
+          "bytesDelta": 8270,
+          "bot": false
+        },
+        {
+          "author": "Naddy555",
+          "edits": 4,
+          "share": 0.093,
+          "bytesDelta": 6616,
+          "bot": false
+        },
+        {
+          "author": "Nyescum",
+          "edits": 3,
+          "share": 0.07,
+          "bytesDelta": -32,
+          "bot": false
+        },
+        {
+          "author": "FormulaFreak1",
+          "edits": 2,
+          "share": 0.047,
+          "bytesDelta": 1949,
+          "bot": false
+        },
+        {
+          "author": "Linkin Prankster",
+          "edits": 2,
+          "share": 0.047,
+          "bytesDelta": 77,
+          "bot": false
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "Nyescum",
+        "bot": false,
+        "bytesDelta": -16,
+        "time": "2026-11-27T13:02:13.314Z",
+        "type": "edit"
+      },
+      {
+        "author": "Nyescum",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T12:58:23.951Z",
+        "type": "edit"
+      },
+      {
+        "author": "Ammyhighwind51",
+        "bot": false,
+        "bytesDelta": 446,
+        "time": "2026-11-27T12:35:50.854Z",
+        "type": "edit"
+      },
+      {
+        "author": "Wrath X",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-27T09:12:34.803Z",
+        "type": "edit"
+      },
+      {
+        "author": "Wrath X",
+        "bot": false,
+        "bytesDelta": -124,
+        "time": "2026-11-27T09:12:04.196Z",
+        "type": "edit"
+      },
+      {
+        "author": "Naddy555",
+        "bot": false,
+        "bytesDelta": 270,
+        "time": "2026-11-27T08:20:38.186Z",
+        "type": "edit"
+      },
+      {
+        "author": "Naddy555",
+        "bot": false,
+        "bytesDelta": -71,
+        "time": "2026-11-27T08:14:03.270Z",
+        "type": "edit"
+      },
+      {
+        "author": "Naddy555",
+        "bot": false,
+        "bytesDelta": 4279,
+        "time": "2026-11-27T07:38:10.039Z",
+        "type": "edit"
+      },
+      {
+        "author": "Pdhadam",
+        "bot": false,
+        "bytesDelta": 22,
+        "time": "2026-11-27T07:35:12.895Z",
+        "type": "edit"
+      },
+      {
+        "author": "Pdhadam",
+        "bot": false,
+        "bytesDelta": 23,
+        "time": "2026-11-27T07:33:57.792Z",
+        "type": "edit"
+      },
+      {
+        "author": "Linkin Prankster",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T06:03:03.668Z",
+        "type": "edit"
+      },
+      {
+        "author": "Linkin Prankster",
+        "bot": false,
+        "bytesDelta": 77,
+        "time": "2026-11-27T05:58:14.238Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -117,
+        "time": "2026-11-27T05:18:48.862Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-27T04:41:42.249Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T04:38:09.980Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -98,
+        "time": "2026-11-27T04:34:50.612Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T04:31:09.107Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 69,
+        "time": "2026-11-27T04:27:44.076Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 416,
+        "time": "2026-11-27T04:25:17.606Z",
+        "type": "edit"
+      },
+      {
+        "author": "Toxic Ninja",
+        "bot": false,
+        "bytesDelta": 118,
+        "time": "2026-11-27T04:24:28.673Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T04:20:36.373Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 17,
+        "time": "2026-11-27T04:12:00.831Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 327,
+        "time": "2026-11-27T04:07:39.519Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 53,
+        "time": "2026-11-27T04:02:39.057Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 1215,
+        "time": "2026-11-27T03:59:29.164Z",
+        "type": "edit"
+      },
+      {
+        "author": "FormulaFreak1",
+        "bot": false,
+        "bytesDelta": 30,
+        "time": "2026-11-27T03:58:31.118Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 1410,
+        "time": "2026-11-27T03:53:51.188Z",
+        "type": "edit"
+      },
+      {
+        "author": "FormulaFreak1",
+        "bot": false,
+        "bytesDelta": 1919,
+        "time": "2026-11-27T03:53:21.318Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 1948,
+        "time": "2026-11-27T03:48:22.925Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -31,
+        "time": "2026-11-27T03:43:48.738Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 2012,
+        "time": "2026-11-27T03:42:59.741Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 1237,
+        "time": "2026-11-27T03:40:44.039Z",
+        "type": "edit"
+      },
+      {
+        "author": "Nyescum",
+        "bot": false,
+        "bytesDelta": -16,
+        "time": "2026-11-27T03:08:28.882Z",
+        "type": "edit"
+      },
+      {
+        "author": "Naddy555",
+        "bot": false,
+        "bytesDelta": 2138,
+        "time": "2026-11-27T02:52:59.228Z",
+        "type": "edit"
+      },
+      {
+        "author": "JT0219",
+        "bot": false,
+        "bytesDelta": 1281,
+        "time": "2026-11-27T02:43:05.248Z",
+        "type": "edit"
+      },
+      {
+        "author": "Wiki4BC",
+        "bot": false,
+        "bytesDelta": -8,
+        "time": "2026-11-27T02:35:39.274Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T02:34:46.796Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -55,
+        "time": "2026-11-27T02:32:03.384Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -8,
+        "time": "2026-11-27T02:28:17.796Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -4,
+        "time": "2026-11-27T02:26:51.070Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 29,
+        "time": "2026-11-27T02:25:32.418Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": -156,
+        "time": "2026-11-27T02:24:14.782Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davide King",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T02:08:15.682Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

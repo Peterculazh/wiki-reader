@@ -5,6 +5,9 @@ import { BusiestWikipediaCard } from './topCards/busiestWiki';
 import { EditsPerMinuteCard } from './topCards/editsInMin';
 import { HumansVSBotsCard } from './topCards/humansVsBots';
 import { LiveEditsCard } from './liveEdits';
+import { Suspense } from 'react';
+import { Card } from './card';
+import { DigestCard } from './digest/digestCard';
 
 export function Body() {
   return (
@@ -21,7 +24,14 @@ export function Body() {
       </div>
       <div className="grid w-full gap-4 xl:grid-cols-3 mt-5">
         <LiveEditsCard />
-        {/* права колонка: Top articles і Top wikis — пізніше */}
+        {/* Its own boundary: the live cards don't wait for stats */}
+        <Suspense
+          fallback={
+            <Card className="text-xs text-[#9AA3B2]">Loading digest…</Card>
+          }
+        >
+          <DigestCard />
+        </Suspense>
       </div>
     </div>
   );

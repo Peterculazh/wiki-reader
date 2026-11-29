@@ -8,6 +8,7 @@ import { InMemoryKafka, overrideKafka } from '@app/kafka/testing';
 import { StatsModule } from '../../src/stats.module.js';
 import { configureApp } from '../../src/configure-app.js';
 import { startTestDatabase } from '../postgres.js';
+import { makeDigest } from '../fixtures.js';
 
 describe('Stats (e2e): NEGATIVE', () => {
   let db: Awaited<ReturnType<typeof startTestDatabase>>;
@@ -37,7 +38,7 @@ describe('Stats (e2e): NEGATIVE', () => {
   });
 
   beforeEach(async () => {
-    await db.pool.query('TRUNCATE changes');
+    await db.pool.query('TRUNCATE changes, digests');
   });
 
   it('Should return a 400 for not valid range', async () => {
@@ -75,6 +76,42 @@ describe('Stats (e2e): NEGATIVE', () => {
         .get('/reports/page-edits')
         .query(query)
         .expect(400);
+    });
+  });
+
+  describe('POST /reports/digests', () => {
+    // JSON drops undefined, so `field: undefined` sends no field at all
+    it.each([
+      ['no generatedAt', { ...makeDigest(), generatedAt: undefined }],
+      [
+        'generatedAt that is not a date',
+        { ...makeDigest(), generatedAt: 'yesterday' },
+      ],
+      ['hours below 1', { ...makeDigest(), hours: 0 }],
+      ['hours above 24', { ...makeDigest(), hours: 25 }],
+      ['hours that is not an integer', { ...makeDigest(), hours: 1.5 }],
+      ['hours as a string', { ...makeDigest(), hours: '12' }],
+      ['empty wikis', { ...makeDigest(), wikis: [] }],
+      ['wikis that is not an array', { ...makeDigest(), wikis: 'ukwiki' }],
+      [
+        'a wiki that is not a string',
+        { ...makeDigest(), wikis: ['ukwiki', 1] },
+      ],
+      ['dataUntil that is not a date', { ...makeDigest(), dataUntil: 'soon' }],
+      ['negative skippedPages', { ...makeDigest(), skippedPages: -1 }],
+      ['negative costUsd', { ...makeDigest(), costUsd: -0.01 }],
+      ['costUsd as a string', { ...makeDigest(), costUsd: '0.005' }],
+      ['no items', { ...makeDigest(), items: undefined }],
+      ['items that is not an array', { ...makeDigest(), items: {} }],
+      ['an unknown field', { ...makeDigest(), model: 'claude-haiku-5-5' }],
+    ])('Should return a 400 for %s and save nothing', async (_, body) => {
+      await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(body)
+        .expect(400);
+
+      const { rows } = await db.pool.query('SELECT count(*) FROM digests');
+      expect(rows[0].count).toBe('0');
     });
   });
 });

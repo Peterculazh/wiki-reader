@@ -1,0 +1,202 @@
+{
+  "wiki": "enwiki",
+  "title": "Rodina Singh",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:25.023Z",
+  "expected": [
+    "single_author"
+  ],
+  "note": "Hariboneagle927 20 of 22 edits (91%); 1 bot edit",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:20.976Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Rodina Singh",
+    "hours": 12,
+    "summary": {
+      "authors": 3,
+      "botEdits": 1,
+      "bytesDelta": 10323,
+      "edits": 22,
+      "topAuthors": [
+        {
+          "author": "Hariboneagle927",
+          "edits": 20,
+          "share": 0.909,
+          "bytesDelta": 10277,
+          "bot": false
+        },
+        {
+          "author": "AnomieBOT",
+          "edits": 1,
+          "share": 0.045,
+          "bytesDelta": 19,
+          "bot": true
+        },
+        {
+          "author": "Jevansen",
+          "edits": 1,
+          "share": 0.045,
+          "bytesDelta": 27,
+          "bot": false
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "Jevansen",
+        "bot": false,
+        "bytesDelta": 27,
+        "time": "2026-11-27T07:03:20.022Z",
+        "type": "edit"
+      },
+      {
+        "author": "AnomieBOT",
+        "bot": true,
+        "bytesDelta": 19,
+        "time": "2026-11-27T04:03:46.617Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 39,
+        "time": "2026-11-27T03:42:51.208Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 497,
+        "time": "2026-11-27T03:42:22.495Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 4,
+        "time": "2026-11-27T03:34:04.604Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 3,
+        "time": "2026-11-27T03:33:47.344Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 989,
+        "time": "2026-11-27T03:33:34.951Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": -7,
+        "time": "2026-11-27T03:30:36.554Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 378,
+        "time": "2026-11-27T03:30:22.890Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-27T03:26:19.806Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 43,
+        "time": "2026-11-27T03:26:07.653Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 12,
+        "time": "2026-11-27T03:25:20.951Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 6,
+        "time": "2026-11-27T03:24:54.717Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 40,
+        "time": "2026-11-27T03:24:37.138Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 45,
+        "time": "2026-11-27T03:20:38.228Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 43,
+        "time": "2026-11-27T03:20:10.029Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 58,
+        "time": "2026-11-27T03:19:42.880Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 37,
+        "time": "2026-11-27T03:19:28.701Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 40,
+        "time": "2026-11-27T03:19:04.137Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 610,
+        "time": "2026-11-27T03:17:41.662Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 1248,
+        "time": "2026-11-27T03:11:00.730Z",
+        "type": "edit"
+      },
+      {
+        "author": "Hariboneagle927",
+        "bot": false,
+        "bytesDelta": 6186,
+        "time": "2026-11-27T02:59:52.544Z",
+        "type": "new"
+      }
+    ]
+  }
+}

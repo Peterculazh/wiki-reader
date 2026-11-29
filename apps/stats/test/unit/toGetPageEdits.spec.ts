@@ -23,13 +23,50 @@ describe('toGetPageEdits', () => {
           bytes_delta: null,
         },
       ],
+      [
+        {
+          author: 'Andrii',
+          bot: false,
+          edits: '3',
+          bytes_delta: '-1000',
+          share: '0.600',
+        },
+        {
+          author: 'InternetArchiveBot',
+          bot: true,
+          edits: '1',
+          bytes_delta: '0',
+          share: '0.200',
+        },
+      ],
     );
 
     expect(result).toEqual({
       wiki: 'ukwiki',
       title: 'Київ',
       hours: 24,
-      summary: { edits: 5, authors: 4, botEdits: 1, bytesDelta: -950 },
+      summary: {
+        edits: 5,
+        authors: 4,
+        botEdits: 1,
+        bytesDelta: -950,
+        topAuthors: [
+          {
+            author: 'Andrii',
+            edits: 3,
+            share: 0.6,
+            bytesDelta: -1000,
+            bot: false,
+          },
+          {
+            author: 'InternetArchiveBot',
+            edits: 1,
+            share: 0.2,
+            bytesDelta: 0,
+            bot: true,
+          },
+        ],
+      },
       edits: [
         {
           time: '2026-11-23T12:17:37.586Z',

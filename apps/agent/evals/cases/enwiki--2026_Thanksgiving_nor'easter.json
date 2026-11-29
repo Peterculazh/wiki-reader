@@ -1,0 +1,286 @@
+{
+  "wiki": "enwiki",
+  "title": "2026 Thanksgiving nor'easter",
+  "hours": 12,
+  "frozenAt": "2026-11-27T13:14:23.959Z",
+  "expected": [
+    "news_or_event"
+  ],
+  "note": "9 authors, mostly adding (+22/-8 edits, +6807 bytes); top author 47%",
+  "toolOutput": {
+    "dataUntil": "2026-11-27T13:14:18.987Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "2026 Thanksgiving nor'easter",
+    "hours": 12,
+    "summary": {
+      "authors": 9,
+      "botEdits": 0,
+      "bytesDelta": 6807,
+      "edits": 32,
+      "topAuthors": [
+        {
+          "author": "ViridLeWiki",
+          "edits": 15,
+          "share": 0.469,
+          "bytesDelta": 1469,
+          "bot": false
+        },
+        {
+          "author": "Thanksgiversj",
+          "edits": 7,
+          "share": 0.219,
+          "bytesDelta": 1880,
+          "bot": false
+        },
+        {
+          "author": "CycloneTheta",
+          "edits": 2,
+          "share": 0.063,
+          "bytesDelta": 0,
+          "bot": false
+        },
+        {
+          "author": "Dough4872",
+          "edits": 2,
+          "share": 0.063,
+          "bytesDelta": 511,
+          "bot": false
+        },
+        {
+          "author": "LightandDark2000",
+          "edits": 2,
+          "share": 0.063,
+          "bytesDelta": 2661,
+          "bot": false
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "CycloneTheta",
+        "bot": false,
+        "bytesDelta": -158,
+        "time": "2026-11-27T12:34:43.000Z",
+        "type": "edit"
+      },
+      {
+        "author": "Famartin",
+        "bot": false,
+        "bytesDelta": 302,
+        "time": "2026-11-27T10:42:03.375Z",
+        "type": "edit"
+      },
+      {
+        "author": "CycloneTheta",
+        "bot": false,
+        "bytesDelta": 158,
+        "time": "2026-11-27T10:37:48.588Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": -509,
+        "time": "2026-11-27T04:24:16.993Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 13,
+        "time": "2026-11-27T04:13:33.005Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 25,
+        "time": "2026-11-27T04:10:43.683Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 5,
+        "time": "2026-11-27T04:00:50.432Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 32,
+        "time": "2026-11-27T03:59:53.858Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 264,
+        "time": "2026-11-27T03:58:38.912Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": -4,
+        "time": "2026-11-27T03:52:35.494Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 331,
+        "time": "2026-11-27T03:48:31.549Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 567,
+        "time": "2026-11-27T03:37:58.292Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T03:27:34.633Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 1,
+        "time": "2026-11-27T03:16:56.945Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dough4872",
+        "bot": false,
+        "bytesDelta": 22,
+        "time": "2026-11-27T03:10:27.967Z",
+        "type": "edit"
+      },
+      {
+        "author": "Dough4872",
+        "bot": false,
+        "bytesDelta": 489,
+        "time": "2026-11-27T03:09:01.807Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": -22,
+        "time": "2026-11-27T03:04:17.264Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": 447,
+        "time": "2026-11-27T03:03:43.753Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": 428,
+        "time": "2026-11-27T03:00:48.826Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 26,
+        "time": "2026-11-27T03:00:18.694Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": 473,
+        "time": "2026-11-27T02:56:50.974Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": 579,
+        "time": "2026-11-27T02:55:40.000Z",
+        "type": "edit"
+      },
+      {
+        "author": "LightandDark2000",
+        "bot": false,
+        "bytesDelta": 5,
+        "time": "2026-11-27T02:52:29.991Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": 4,
+        "time": "2026-11-27T02:50:53.191Z",
+        "type": "edit"
+      },
+      {
+        "author": "Thanksgiversj",
+        "bot": false,
+        "bytesDelta": -29,
+        "time": "2026-11-27T02:49:38.470Z",
+        "type": "edit"
+      },
+      {
+        "author": "BhikhariInformer",
+        "bot": false,
+        "bytesDelta": -15,
+        "time": "2026-11-27T02:45:34.550Z",
+        "type": "edit"
+      },
+      {
+        "author": "Davemck",
+        "bot": false,
+        "bytesDelta": -66,
+        "time": "2026-11-27T02:37:16.152Z",
+        "type": "edit"
+      },
+      {
+        "author": "~2026-55295-46",
+        "bot": false,
+        "bytesDelta": 65,
+        "time": "2026-11-27T02:35:33.933Z",
+        "type": "edit"
+      },
+      {
+        "author": "LightandDark2000",
+        "bot": false,
+        "bytesDelta": 2656,
+        "time": "2026-11-27T02:27:04.055Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 736,
+        "time": "2026-11-27T02:19:56.276Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": 0,
+        "time": "2026-11-27T02:02:44.799Z",
+        "type": "edit"
+      },
+      {
+        "author": "ViridLeWiki",
+        "bot": false,
+        "bytesDelta": -18,
+        "time": "2026-11-27T01:19:50.625Z",
+        "type": "edit"
+      }
+    ]
+  }
+}

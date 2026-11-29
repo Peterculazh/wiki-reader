@@ -1,0 +1,202 @@
+{
+  "wiki": "enwiki",
+  "title": "Hurricane Katrina",
+  "hours": 12,
+  "frozenAt": "2026-11-28T10:55:44.256Z",
+  "expected": [
+    "single_author"
+  ],
+  "note": "OneFortyTwoK 22 of 23 edits (96%); 1 bot edit",
+  "toolOutput": {
+    "dataUntil": "2026-11-28T10:55:38.113Z",
+    "minutesBehind": 0,
+    "wiki": "enwiki",
+    "title": "Hurricane Katrina",
+    "hours": 12,
+    "summary": {
+      "authors": 2,
+      "botEdits": 1,
+      "bytesDelta": 1583,
+      "edits": 23,
+      "topAuthors": [
+        {
+          "author": "OneFortyTwoK",
+          "edits": 22,
+          "share": 0.957,
+          "bytesDelta": 1436,
+          "bot": false
+        },
+        {
+          "author": "Citation bot",
+          "edits": 1,
+          "share": 0.043,
+          "bytesDelta": 147,
+          "bot": true
+        }
+      ]
+    },
+    "edits": [
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 686,
+        "time": "2026-11-28T08:37:31.703Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-28T06:47:56.886Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 1493,
+        "time": "2026-11-28T06:39:24.306Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -1434,
+        "time": "2026-11-28T05:23:20.372Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 2,
+        "time": "2026-11-28T05:20:52.712Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 284,
+        "time": "2026-11-28T05:20:24.756Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -627,
+        "time": "2026-11-28T04:22:37.756Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 727,
+        "time": "2026-11-28T04:11:08.331Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -254,
+        "time": "2026-11-28T03:23:02.992Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -80,
+        "time": "2026-11-28T02:59:40.504Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 537,
+        "time": "2026-11-28T02:07:20.485Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -239,
+        "time": "2026-11-28T01:59:30.300Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -242,
+        "time": "2026-11-28T00:54:29.523Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 296,
+        "time": "2026-11-28T00:37:42.063Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -20,
+        "time": "2026-11-28T00:32:53.945Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 3,
+        "time": "2026-11-28T00:23:28.960Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 20,
+        "time": "2026-11-28T00:15:33.719Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -114,
+        "time": "2026-11-28T00:02:41.248Z",
+        "type": "edit"
+      },
+      {
+        "author": "Citation bot",
+        "bot": true,
+        "bytesDelta": 147,
+        "time": "2026-11-27T23:58:22.212Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": -1,
+        "time": "2026-11-27T23:54:03.711Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 19,
+        "time": "2026-11-27T23:49:20.239Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 348,
+        "time": "2026-11-27T23:11:52.261Z",
+        "type": "edit"
+      },
+      {
+        "author": "OneFortyTwoK",
+        "bot": false,
+        "bytesDelta": 30,
+        "time": "2026-11-27T23:03:32.135Z",
+        "type": "edit"
+      }
+    ]
+  }
+}
