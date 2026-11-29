@@ -8,7 +8,8 @@ vi.mock('@anthropic-ai/sdk', () => ({
   },
 }));
 
-import { investigate } from '../src/investigate.ts';
+import type { Mock } from 'vitest';
+import { investigate, type Toolbox } from '../src/investigate.ts';
 
 function reply(stopReason: string, content: unknown[]) {
   return {
@@ -37,18 +38,24 @@ const submitVerdict = reply('tool_use', [
 ]);
 const newUsage = () => ({ inputTokens: 0, outputTokens: 0 });
 
+// Stands in for the MCP server's tools: one definition and a runner that
+// answers what each test needs
+const pageEditsTool = {
+  name: 'get_page_edits',
+  description: 'Edits of one page',
+  input_schema: { type: 'object' as const },
+};
+let run: Mock<Toolbox['run']>;
+const toolbox = (): Toolbox => ({ tools: [pageEditsTool], run });
+
 describe('investigate', () => {
   beforeEach(() => {
     create.mockReset();
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({})),
-    );
+    run = vi.fn<Toolbox['run']>(async () => '{"summary":{"edits":21}}');
     vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
   afterEach(() => {
-    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -58,11 +65,50 @@ describe('investigate', () => {
       .mockResolvedValueOnce(submitVerdict);
     const usage = newUsage();
 
-    await expect(investigate('ukwiki', 'Київ', 12, usage)).resolves.toEqual(
-      verdict,
+    await expect(
+      investigate('ukwiki', 'Київ', 12, usage, toolbox()),
+    ).resolves.toEqual(verdict);
+    expect(run).toHaveBeenCalledWith(
+      'get_page_edits',
+      { wiki: 'ukwiki', title: 'Київ' },
+      12,
     );
     expect(create).toHaveBeenCalledTimes(2);
     expect(usage).toEqual({ inputTokens: 200, outputTokens: 20 });
+  });
+
+  it('Should offer the model the given tools and submit_verdict', async () => {
+    create.mockResolvedValueOnce(submitVerdict);
+
+    await investigate('ukwiki', 'Київ', 12, newUsage(), toolbox());
+
+    const tools: { name: string }[] = create.mock.calls[0][0].tools;
+    expect(tools.map((tool) => tool.name)).toEqual([
+      'get_page_edits',
+      'submit_verdict',
+    ]);
+  });
+
+  it('Should send a failed tool call back to the model as an error', async () => {
+    run.mockRejectedValueOnce(new Error('stats responded with 500: boom'));
+    create
+      .mockResolvedValueOnce(askForEdits)
+      .mockResolvedValueOnce(submitVerdict);
+
+    await expect(
+      investigate('ukwiki', 'Київ', 12, newUsage(), toolbox()),
+    ).resolves.toEqual(verdict);
+    expect(create.mock.calls[1][0].messages).toContainEqual({
+      role: 'user',
+      content: [
+        {
+          type: 'tool_result',
+          tool_use_id: 'call-1',
+          content: 'stats responded with 500: boom',
+          is_error: true,
+        },
+      ],
+    });
   });
 
   it('Should nudge the model when it answers with plain text', async () => {
@@ -73,7 +119,7 @@ describe('investigate', () => {
       .mockResolvedValueOnce(submitVerdict);
 
     await expect(
-      investigate('ukwiki', 'Київ', 12, newUsage()),
+      investigate('ukwiki', 'Київ', 12, newUsage(), toolbox()),
     ).resolves.toEqual(verdict);
     expect(create.mock.calls[1][0].messages).toContainEqual({
       role: 'user',
@@ -85,9 +131,9 @@ describe('investigate', () => {
   it('Should give up after 6 steps without a verdict', async () => {
     create.mockResolvedValue(askForEdits);
 
-    await expect(investigate('ukwiki', 'Київ', 12, newUsage())).rejects.toThrow(
-      'No verdict after 6 steps',
-    );
+    await expect(
+      investigate('ukwiki', 'Київ', 12, newUsage(), toolbox()),
+    ).rejects.toThrow('No verdict after 6 steps');
     expect(create).toHaveBeenCalledTimes(6);
   });
 });

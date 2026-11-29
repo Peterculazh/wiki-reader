@@ -1,11 +1,11 @@
 import {
   costUsd,
   investigate,
-  runTool,
   type ToolRunner,
   type Usage,
 } from './investigate.ts';
 import { getJson, postJson } from './helper/callStats.ts';
+import { connectMcpTools } from './mcpTools.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const WIKIS = (process.env.AGENT_WIKIS ?? 'ukwiki,enwiki').split(',');
@@ -50,43 +50,47 @@ async function digest() {
 
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
   const items = [];
-  for (const page of pages) {
-    const base = {
-      wiki: page.wiki,
-      title: page.title,
-      edits: page.edits,
-      authors: page.authors,
-    };
-    // Keep who made the edits, as the model saw it for the digest window, so
-    // the dashboard can show it next to the verdict
-    let topAuthors: unknown;
-    const recording: ToolRunner = async (name, input, defaultHours) => {
-      const output = await runTool(name, input, defaultHours);
-      if (
-        name === 'get_page_edits' &&
-        (input.hours ?? defaultHours) === HOURS
-      ) {
-        topAuthors = JSON.parse(output).summary?.topAuthors;
-      }
-      return output;
-    };
+  // The model reads data through the MCP server: it runs as a child process
+  // for the whole digest and stops when the last page is done
+  const mcp = await connectMcpTools();
+  try {
+    for (const page of pages) {
+      const base = {
+        wiki: page.wiki,
+        title: page.title,
+        edits: page.edits,
+        authors: page.authors,
+      };
+      // Keep who made the edits, as the model saw it for the digest window, so
+      // the dashboard can show it next to the verdict
+      let topAuthors: unknown;
+      const recording: ToolRunner = async (name, input, defaultHours) => {
+        const output = await mcp.run(name, input, defaultHours);
+        if (
+          name === 'get_page_edits' &&
+          (input.hours ?? defaultHours) === HOURS
+        ) {
+          topAuthors = JSON.parse(output).summary?.topAuthors;
+        }
+        return output;
+      };
 
-    try {
-      const verdict = await investigate(
-        page.wiki,
-        page.title,
-        HOURS,
-        usage,
-        recording,
-      );
-      items.push({ ...base, verdict, topAuthors });
-    } catch (err) {
-      items.push({
-        ...base,
-        topAuthors,
-        error: err instanceof Error ? err.message : String(err),
-      });
+      try {
+        const verdict = await investigate(page.wiki, page.title, HOURS, usage, {
+          tools: mcp.tools,
+          run: recording,
+        });
+        items.push({ ...base, verdict, topAuthors });
+      } catch (err) {
+        items.push({
+          ...base,
+          topAuthors,
+          error: err instanceof Error ? err.message : String(err),
+        });
+      }
     }
+  } finally {
+    await mcp.close();
   }
 
   return {

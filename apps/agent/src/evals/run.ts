@@ -1,4 +1,5 @@
-// Replays every labeled case RUNS times. The model is the real one, but
+// Replays every labeled case RUNS times. The model is the real one, and it
+// gets the tool definitions from the MCP server, as in the digest. But
 // get_page_edits answers from the frozen file instead of stats, so the runs
 // differ only because of the model and our prompt or code. Prints a table and
 // saves a report, to compare the next change against.
@@ -14,6 +15,7 @@ import {
   type ToolRunner,
   type Usage,
 } from '../investigate.ts';
+import { connectMcpTools } from '../mcpTools.ts';
 
 const CASES_DIR = process.env.EVAL_CASES ?? 'apps/agent/evals/cases';
 const RESULTS_DIR = 'apps/agent/evals/results';
@@ -41,6 +43,9 @@ let offScript = 0;
 const files = (await readdir(CASES_DIR)).filter((file) =>
   file.endsWith('.json'),
 );
+// Only for the definitions: no tool call goes to the server, so stats doesn't
+// have to run
+const mcp = await connectMcpTools();
 for (const file of files) {
   const testCase: EvalCase = JSON.parse(
     await readFile(`${CASES_DIR}/${file}`, 'utf8'),
@@ -76,7 +81,7 @@ for (const file of files) {
         testCase.title,
         testCase.hours,
         usage,
-        frozen,
+        { tools: mcp.tools, run: frozen },
       )) as Verdict;
       runs.push({
         category: verdict.category,
@@ -93,6 +98,7 @@ for (const file of files) {
     runs,
   });
 }
+await mcp.close();
 
 const categoryOf = (run: Run) => ('error' in run ? 'error' : run.category);
 const correctRuns = (r: (typeof results)[number]) =>

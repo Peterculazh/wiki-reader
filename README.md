@@ -33,11 +33,11 @@ NestJS monorepo ([nest-cli.json](nest-cli.json)):
 
 Next to it, outside the Nest monorepo:
 
-| Path                     | What it does                                                                                                                                                         |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [apps/web](apps/web)     | The dashboard: Next.js on top of the live app and stats. A separate npm project, see [Web](#web).                                                                    |
-| [apps/mcp](apps/mcp)     | MCP server that gives Claude three tools over the stats API: edit counts, the busiest pages and one page's edits. Every answer says how fresh the data is.           |
-| [apps/agent](apps/agent) | LLM agent on the Claude API: investigates the busiest pages and stores a digest for the dashboard. Comes with its own evals, see [apps/agent](apps/agent/README.md). |
+| Path                     | What it does                                                                                                                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [apps/web](apps/web)     | The dashboard: Next.js on top of the live app and stats. A separate npm project, see [Web](#web).                                                                                                                                |
+| [apps/mcp](apps/mcp)     | MCP server that gives Claude three tools over the stats API: edit counts, the busiest pages and one page's edits. Every answer says how fresh the data is. Claude Code starts it from `.mcp.json`, the agent as a child process. |
+| [apps/agent](apps/agent) | LLM agent on the Claude API: investigates the busiest pages through the MCP server and stores a digest for the dashboard. Comes with its own evals, see [apps/agent](apps/agent/README.md).                                      |
 
 ### How the archiver writes chunks
 
