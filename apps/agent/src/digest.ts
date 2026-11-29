@@ -1,4 +1,10 @@
-import { costUsd, investigate, type Usage } from './investigate.ts';
+import {
+  costUsd,
+  investigate,
+  runTool,
+  type ToolRunner,
+  type Usage,
+} from './investigate.ts';
 import { getJson, postJson } from './helper/callStats.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -51,14 +57,33 @@ async function digest() {
       edits: page.edits,
       authors: page.authors,
     };
+    // Keep who made the edits, as the model saw it for the digest window, so
+    // the dashboard can show it next to the verdict
+    let topAuthors: unknown;
+    const recording: ToolRunner = async (name, input, defaultHours) => {
+      const output = await runTool(name, input, defaultHours);
+      if (
+        name === 'get_page_edits' &&
+        (input.hours ?? defaultHours) === HOURS
+      ) {
+        topAuthors = JSON.parse(output).summary?.topAuthors;
+      }
+      return output;
+    };
+
     try {
-      items.push({
-        ...base,
-        verdict: await investigate(page.wiki, page.title, HOURS, usage),
-      });
+      const verdict = await investigate(
+        page.wiki,
+        page.title,
+        HOURS,
+        usage,
+        recording,
+      );
+      items.push({ ...base, verdict, topAuthors });
     } catch (err) {
       items.push({
         ...base,
+        topAuthors,
         error: err instanceof Error ? err.message : String(err),
       });
     }

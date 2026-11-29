@@ -31,7 +31,7 @@ type EvalCase = {
   toolOutput: unknown;
 };
 
-type Verdict = { category: string; confidence: string };
+type Verdict = { category: string; confidence: string; summary: string };
 type Run = Verdict | { error: string };
 
 const usage: Usage = { inputTokens: 0, outputTokens: 0 };
@@ -78,7 +78,11 @@ for (const file of files) {
         usage,
         frozen,
       )) as Verdict;
-      runs.push({ category: verdict.category, confidence: verdict.confidence });
+      runs.push({
+        category: verdict.category,
+        confidence: verdict.confidence,
+        summary: verdict.summary,
+      });
     } catch (err) {
       runs.push({ error: err instanceof Error ? err.message : String(err) });
     }
@@ -119,15 +123,25 @@ const confidenceStable = results.filter(
   (r) => new Set(r.runs.map(confidenceOf)).size === 1,
 ).length;
 // Confidence checked against the labels: a case labeled with two categories
-// is borderline and shouldn't get "high"; a clear case shouldn't get "low"
+// is borderline and shouldn't get "high"; a clear case shouldn't get "low".
+// The model's summary of each such run shows why it was that sure
 const calibrationIssues = results.flatMap((r) => {
-  const confidences = r.runs.map(confidenceOf);
   const borderline = r.expected.length > 1;
   const clear = r.expected.length === 1 && r.expected[0] !== 'unclear';
-  return (borderline && confidences.includes('high')) ||
-    (clear && confidences.includes('low'))
-    ? [`${r.name}: ${confidences.join('/')}`]
-    : [];
+  const offending = r.runs.filter(
+    (run): run is Verdict =>
+      !('error' in run) &&
+      ((borderline && run.confidence === 'high') ||
+        (clear && run.confidence === 'low')),
+  );
+  if (offending.length === 0) return [];
+  return [
+    {
+      case: r.name,
+      confidences: r.runs.map(confidenceOf).join('/'),
+      summaries: offending.map((run) => `${run.confidence}: ${run.summary}`),
+    },
+  ];
 });
 const cost = costUsd(usage.inputTokens, usage.outputTokens);
 const summary = {
@@ -151,7 +165,10 @@ console.log(
   `confidence stable ${confidenceStable}/${results.length} cases · ` +
     `calibration issues ${calibrationIssues.length}`,
 );
-for (const issue of calibrationIssues) console.log(`  ${issue}`);
+for (const issue of calibrationIssues) {
+  console.log(`  ${issue.case}: ${issue.confidences}`);
+  for (const summary of issue.summaries) console.log(`    ${summary}`);
+}
 
 await mkdir(RESULTS_DIR, { recursive: true });
 const file = `${RESULTS_DIR}/${new Date().toISOString().replaceAll(':', '-')}-${LABEL}.json`;
