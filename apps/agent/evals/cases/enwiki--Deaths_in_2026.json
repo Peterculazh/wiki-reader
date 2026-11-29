@@ -3,7 +3,9 @@
   "title": "Deaths in 2026",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:24.507Z",
-  "expected": ["news_or_event"],
+  "expected": [
+    "news_or_event"
+  ],
   "note": "12 authors adding (+17/-4); normal for this list, but news_or_event by the definitions",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:20.976Z",
@@ -15,7 +17,44 @@
       "authors": 12,
       "botEdits": 0,
       "bytesDelta": 3767,
-      "edits": 21
+      "edits": 21,
+      "topAuthors": [
+        {
+          "author": "Rigg",
+          "edits": 4,
+          "share": 0.19,
+          "bytesDelta": 1148,
+          "bot": false
+        },
+        {
+          "author": "Folengo",
+          "edits": 3,
+          "share": 0.143,
+          "bytesDelta": 722,
+          "bot": false
+        },
+        {
+          "author": "Adelberta",
+          "edits": 2,
+          "share": 0.095,
+          "bytesDelta": 644,
+          "bot": false
+        },
+        {
+          "author": "Marbe166",
+          "edits": 2,
+          "share": 0.095,
+          "bytesDelta": -8,
+          "bot": false
+        },
+        {
+          "author": "Refsworldlee",
+          "edits": 2,
+          "share": 0.095,
+          "bytesDelta": -7,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

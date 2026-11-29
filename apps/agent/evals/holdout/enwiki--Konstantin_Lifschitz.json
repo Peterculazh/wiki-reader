@@ -17,7 +17,44 @@
       "authors": 6,
       "botEdits": 0,
       "bytesDelta": 4863,
-      "edits": 38
+      "edits": 38,
+      "topAuthors": [
+        {
+          "author": "Grimes2",
+          "edits": 18,
+          "share": 0.474,
+          "bytesDelta": 2679,
+          "bot": false
+        },
+        {
+          "author": "Gerda Arendt",
+          "edits": 13,
+          "share": 0.342,
+          "bytesDelta": 2068,
+          "bot": false
+        },
+        {
+          "author": "Editrite!",
+          "edits": 4,
+          "share": 0.105,
+          "bytesDelta": 25,
+          "bot": false
+        },
+        {
+          "author": "Blythwood",
+          "edits": 1,
+          "share": 0.026,
+          "bytesDelta": 0,
+          "bot": false
+        },
+        {
+          "author": "ClarkBurbank",
+          "edits": 1,
+          "share": 0.026,
+          "bytesDelta": 78,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

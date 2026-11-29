@@ -3,7 +3,10 @@
   "title": "Edward J. Stellwagen",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:24.674Z",
-  "expected": ["single_author", "unclear"],
+  "expected": [
+    "single_author",
+    "unclear"
+  ],
   "note": "PRRfan 64% of edits but 89% of added bytes; below the 80% line",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:20.976Z",
@@ -15,7 +18,37 @@
       "authors": 4,
       "botEdits": 0,
       "bytesDelta": 5933,
-      "edits": 25
+      "edits": 25,
+      "topAuthors": [
+        {
+          "author": "PRRfan",
+          "edits": 16,
+          "share": 0.64,
+          "bytesDelta": 5305,
+          "bot": false
+        },
+        {
+          "author": "Jevansen",
+          "edits": 6,
+          "share": 0.24,
+          "bytesDelta": 162,
+          "bot": false
+        },
+        {
+          "author": "1Ink",
+          "edits": 2,
+          "share": 0.08,
+          "bytesDelta": 366,
+          "bot": false
+        },
+        {
+          "author": "Skof Witcher",
+          "edits": 1,
+          "share": 0.04,
+          "bytesDelta": 100,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

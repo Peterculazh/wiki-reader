@@ -17,7 +17,23 @@
       "authors": 2,
       "botEdits": 1,
       "bytesDelta": -452,
-      "edits": 12
+      "edits": 12,
+      "topAuthors": [
+        {
+          "author": "Amitchell125",
+          "edits": 11,
+          "share": 0.917,
+          "bytesDelta": -471,
+          "bot": false
+        },
+        {
+          "author": "AnomieBOT",
+          "edits": 1,
+          "share": 0.083,
+          "bytesDelta": 19,
+          "bot": true
+        }
+      ]
     },
     "edits": [
       {

@@ -3,7 +3,10 @@
   "title": "2026 New Zealand general election",
   "hours": 12,
   "frozenAt": "2026-11-27T12:59:21.606Z",
-  "expected": ["news_or_event", "unclear"],
+  "expected": [
+    "news_or_event",
+    "unclear"
+  ],
   "note": "21 author, most active 01–05 UTC; adds and removes equally (+19/-20), net -1206 from two large removals",
   "toolOutput": {
     "dataUntil": "2026-11-27T12:59:17.365Z",
@@ -15,7 +18,44 @@
       "authors": 21,
       "botEdits": 0,
       "bytesDelta": -1206,
-      "edits": 44
+      "edits": 44,
+      "topAuthors": [
+        {
+          "author": "Dhantegge",
+          "edits": 11,
+          "share": 0.25,
+          "bytesDelta": 3015,
+          "bot": false
+        },
+        {
+          "author": "TheLoyalOrder",
+          "edits": 4,
+          "share": 0.091,
+          "bytesDelta": -121,
+          "bot": false
+        },
+        {
+          "author": "Nurg",
+          "edits": 3,
+          "share": 0.068,
+          "bytesDelta": -2706,
+          "bot": false
+        },
+        {
+          "author": "Shaun135",
+          "edits": 3,
+          "share": 0.068,
+          "bytesDelta": 63,
+          "bot": false
+        },
+        {
+          "author": "Davide King",
+          "edits": 2,
+          "share": 0.045,
+          "bytesDelta": -93,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

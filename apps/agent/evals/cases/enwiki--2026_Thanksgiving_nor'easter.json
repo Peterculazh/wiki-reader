@@ -3,7 +3,9 @@
   "title": "2026 Thanksgiving nor'easter",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:23.959Z",
-  "expected": ["news_or_event"],
+  "expected": [
+    "news_or_event"
+  ],
   "note": "9 authors, mostly adding (+22/-8 edits, +6807 bytes); top author 47%",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:18.987Z",
@@ -15,7 +17,44 @@
       "authors": 9,
       "botEdits": 0,
       "bytesDelta": 6807,
-      "edits": 32
+      "edits": 32,
+      "topAuthors": [
+        {
+          "author": "ViridLeWiki",
+          "edits": 15,
+          "share": 0.469,
+          "bytesDelta": 1469,
+          "bot": false
+        },
+        {
+          "author": "Thanksgiversj",
+          "edits": 7,
+          "share": 0.219,
+          "bytesDelta": 1880,
+          "bot": false
+        },
+        {
+          "author": "CycloneTheta",
+          "edits": 2,
+          "share": 0.063,
+          "bytesDelta": 0,
+          "bot": false
+        },
+        {
+          "author": "Dough4872",
+          "edits": 2,
+          "share": 0.063,
+          "bytesDelta": 511,
+          "bot": false
+        },
+        {
+          "author": "LightandDark2000",
+          "edits": 2,
+          "share": 0.063,
+          "bytesDelta": 2661,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

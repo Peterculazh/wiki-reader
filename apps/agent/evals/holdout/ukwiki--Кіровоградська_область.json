@@ -17,7 +17,30 @@
       "authors": 3,
       "botEdits": 0,
       "bytesDelta": 1699,
-      "edits": 4
+      "edits": 4,
+      "topAuthors": [
+        {
+          "author": "~2026-62540-19",
+          "edits": 2,
+          "share": 0.5,
+          "bytesDelta": 896,
+          "bot": false
+        },
+        {
+          "author": "~2026-62827-28",
+          "edits": 1,
+          "share": 0.25,
+          "bytesDelta": 839,
+          "bot": false
+        },
+        {
+          "author": "Khodakov Pavel",
+          "edits": 1,
+          "share": 0.25,
+          "bytesDelta": -36,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

@@ -3,7 +3,10 @@
   "title": "Mass media",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:24.325Z",
-  "expected": ["unclear", "news_or_event"],
+  "expected": [
+    "unclear",
+    "news_or_event"
+  ],
   "note": "16 authors but spread over 11 h with no burst, many new accounts; no visible event, maybe a class assignment",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:20.976Z",
@@ -15,7 +18,44 @@
       "authors": 16,
       "botEdits": 0,
       "bytesDelta": 4348,
-      "edits": 28
+      "edits": 28,
+      "topAuthors": [
+        {
+          "author": "Whizz40",
+          "edits": 6,
+          "share": 0.214,
+          "bytesDelta": 1636,
+          "bot": false
+        },
+        {
+          "author": "ClarkBurbank",
+          "edits": 3,
+          "share": 0.107,
+          "bytesDelta": -89,
+          "bot": false
+        },
+        {
+          "author": "Grey.vs.gray",
+          "edits": 3,
+          "share": 0.107,
+          "bytesDelta": -148,
+          "bot": false
+        },
+        {
+          "author": "~2026-57767-13",
+          "edits": 2,
+          "share": 0.071,
+          "bytesDelta": -237,
+          "bot": false
+        },
+        {
+          "author": "~2026-62421-12",
+          "edits": 2,
+          "share": 0.071,
+          "bytesDelta": 2367,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

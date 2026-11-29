@@ -17,7 +17,44 @@
       "authors": 9,
       "botEdits": 0,
       "bytesDelta": 248,
-      "edits": 29
+      "edits": 29,
+      "topAuthors": [
+        {
+          "author": "Renerpho",
+          "edits": 9,
+          "share": 0.31,
+          "bytesDelta": -43,
+          "bot": false
+        },
+        {
+          "author": "~2026-61867-33",
+          "edits": 8,
+          "share": 0.276,
+          "bytesDelta": -1079,
+          "bot": false
+        },
+        {
+          "author": "Bart Terpstra",
+          "edits": 5,
+          "share": 0.172,
+          "bytesDelta": 850,
+          "bot": false
+        },
+        {
+          "author": "IlkkaP",
+          "edits": 2,
+          "share": 0.069,
+          "bytesDelta": -353,
+          "bot": false
+        },
+        {
+          "author": "~2026-62493-64",
+          "edits": 1,
+          "share": 0.034,
+          "bytesDelta": 1,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

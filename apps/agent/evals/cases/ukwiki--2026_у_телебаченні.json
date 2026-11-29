@@ -3,7 +3,9 @@
   "title": "2026 у телебаченні",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:25.195Z",
-  "expected": ["no_unusual_activity"],
+  "expected": [
+    "no_unusual_activity"
+  ],
   "note": "4 edits, 3 authors",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:21.973Z",
@@ -15,7 +17,30 @@
       "authors": 3,
       "botEdits": 0,
       "bytesDelta": 267,
-      "edits": 4
+      "edits": 4,
+      "topAuthors": [
+        {
+          "author": "~2026-61674-47",
+          "edits": 2,
+          "share": 0.5,
+          "bytesDelta": 0,
+          "bot": false
+        },
+        {
+          "author": "Малявін Ярослав",
+          "edits": 1,
+          "share": 0.25,
+          "bytesDelta": 261,
+          "bot": false
+        },
+        {
+          "author": "Цьось",
+          "edits": 1,
+          "share": 0.25,
+          "bytesDelta": 6,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

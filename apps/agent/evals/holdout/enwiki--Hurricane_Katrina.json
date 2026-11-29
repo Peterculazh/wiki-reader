@@ -17,7 +17,23 @@
       "authors": 2,
       "botEdits": 1,
       "bytesDelta": 1583,
-      "edits": 23
+      "edits": 23,
+      "topAuthors": [
+        {
+          "author": "OneFortyTwoK",
+          "edits": 22,
+          "share": 0.957,
+          "bytesDelta": 1436,
+          "bot": false
+        },
+        {
+          "author": "Citation bot",
+          "edits": 1,
+          "share": 0.043,
+          "bytesDelta": 147,
+          "bot": true
+        }
+      ]
     },
     "edits": [
       {

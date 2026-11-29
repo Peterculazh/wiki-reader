@@ -3,7 +3,9 @@
   "title": "Grand Theft Auto VI",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:24.141Z",
-  "expected": ["news_or_event"],
+  "expected": [
+    "news_or_event"
+  ],
   "note": "11 authors, +18640 bytes; Davide King 56% of edits, not almost all",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:18.987Z",
@@ -15,7 +17,44 @@
       "authors": 11,
       "botEdits": 0,
       "bytesDelta": 18640,
-      "edits": 43
+      "edits": 43,
+      "topAuthors": [
+        {
+          "author": "Davide King",
+          "edits": 24,
+          "share": 0.558,
+          "bytesDelta": 8270,
+          "bot": false
+        },
+        {
+          "author": "Naddy555",
+          "edits": 4,
+          "share": 0.093,
+          "bytesDelta": 6616,
+          "bot": false
+        },
+        {
+          "author": "Nyescum",
+          "edits": 3,
+          "share": 0.07,
+          "bytesDelta": -32,
+          "bot": false
+        },
+        {
+          "author": "FormulaFreak1",
+          "edits": 2,
+          "share": 0.047,
+          "bytesDelta": 1949,
+          "bot": false
+        },
+        {
+          "author": "Linkin Prankster",
+          "edits": 2,
+          "share": 0.047,
+          "bytesDelta": 77,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

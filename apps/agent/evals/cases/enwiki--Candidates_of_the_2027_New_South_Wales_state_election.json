@@ -3,7 +3,9 @@
   "title": "Candidates of the 2027 New South Wales state election",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:24.846Z",
-  "expected": ["single_author"],
+  "expected": [
+    "single_author"
+  ],
   "note": "Carmen the Third 21 of 25 edits (84%)",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:20.976Z",
@@ -15,7 +17,30 @@
       "authors": 3,
       "botEdits": 0,
       "bytesDelta": 4868,
-      "edits": 25
+      "edits": 25,
+      "topAuthors": [
+        {
+          "author": "Carmen the Third",
+          "edits": 21,
+          "share": 0.84,
+          "bytesDelta": 4500,
+          "bot": false
+        },
+        {
+          "author": "CassowaryNQ",
+          "edits": 3,
+          "share": 0.12,
+          "bytesDelta": 356,
+          "bot": false
+        },
+        {
+          "author": "~2026-62244-81",
+          "edits": 1,
+          "share": 0.04,
+          "bytesDelta": 12,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

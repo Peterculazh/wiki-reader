@@ -113,12 +113,30 @@ const correct = results.reduce((sum, r) => sum + correctRuns(r), 0);
 const stable = results.filter(
   (r) => new Set(r.runs.map(categoryOf)).size === 1,
 ).length;
+const confidenceOf = (run: Run) => ('error' in run ? 'error' : run.confidence);
+// Same confidence in every run of the case
+const confidenceStable = results.filter(
+  (r) => new Set(r.runs.map(confidenceOf)).size === 1,
+).length;
+// Confidence checked against the labels: a case labeled with two categories
+// is borderline and shouldn't get "high"; a clear case shouldn't get "low"
+const calibrationIssues = results.flatMap((r) => {
+  const confidences = r.runs.map(confidenceOf);
+  const borderline = r.expected.length > 1;
+  const clear = r.expected.length === 1 && r.expected[0] !== 'unclear';
+  return (borderline && confidences.includes('high')) ||
+    (clear && confidences.includes('low'))
+    ? [`${r.name}: ${confidences.join('/')}`]
+    : [];
+});
 const cost = costUsd(usage.inputTokens, usage.outputTokens);
 const summary = {
   accuracy: total ? correct / total : 0,
   correctRuns: correct,
   totalRuns: total,
   stableCases: stable,
+  confidenceStableCases: confidenceStable,
+  calibrationIssues,
   cases: results.length,
   offScriptToolCalls: offScript,
   costUsd: Math.round(cost * 1e6) / 1e6,
@@ -128,6 +146,12 @@ console.log(
     `stable ${stable}/${results.length} cases · off-script tool calls ${offScript} · ` +
     `cost $${cost.toFixed(4)}`,
 );
+
+console.log(
+  `confidence stable ${confidenceStable}/${results.length} cases · ` +
+    `calibration issues ${calibrationIssues.length}`,
+);
+for (const issue of calibrationIssues) console.log(`  ${issue}`);
 
 await mkdir(RESULTS_DIR, { recursive: true });
 const file = `${RESULTS_DIR}/${new Date().toISOString().replaceAll(':', '-')}-${LABEL}.json`;

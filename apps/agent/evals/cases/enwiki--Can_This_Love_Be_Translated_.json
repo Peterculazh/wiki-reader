@@ -3,8 +3,8 @@
   "title": "Can This Love Be Translated?",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:25.372Z",
-  "expected": ["single_author", "unclear"],
-  "note": "all 50 listed edits by Preferwiki, but the list holds 50 of 80 and the summary says 2 authors",
+  "expected": ["single_author"],
+  "note": "Preferwiki 79 of 80 edits (98.8%) per topAuthors",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:21.973Z",
     "minutesBehind": 0,
@@ -15,7 +15,23 @@
       "authors": 2,
       "botEdits": 0,
       "bytesDelta": -233,
-      "edits": 80
+      "edits": 80,
+      "topAuthors": [
+        {
+          "author": "Preferwiki",
+          "edits": 79,
+          "share": 0.988,
+          "bytesDelta": -233,
+          "bot": false
+        },
+        {
+          "author": "Davemck",
+          "edits": 1,
+          "share": 0.013,
+          "bytesDelta": 0,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

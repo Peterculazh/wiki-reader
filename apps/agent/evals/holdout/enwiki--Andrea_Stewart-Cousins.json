@@ -17,7 +17,44 @@
       "authors": 14,
       "botEdits": 0,
       "bytesDelta": 8740,
-      "edits": 34
+      "edits": 34,
+      "topAuthors": [
+        {
+          "author": "Strattonsmith",
+          "edits": 10,
+          "share": 0.294,
+          "bytesDelta": 37,
+          "bot": false
+        },
+        {
+          "author": "~2026-55786-57",
+          "edits": 5,
+          "share": 0.147,
+          "bytesDelta": -356,
+          "bot": false
+        },
+        {
+          "author": "~2026-60083-86",
+          "edits": 5,
+          "share": 0.147,
+          "bytesDelta": 8,
+          "bot": false
+        },
+        {
+          "author": "TDKR Chicago 101",
+          "edits": 3,
+          "share": 0.088,
+          "bytesDelta": 435,
+          "bot": false
+        },
+        {
+          "author": "Monkeysoap",
+          "edits": 2,
+          "share": 0.059,
+          "bytesDelta": -166,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

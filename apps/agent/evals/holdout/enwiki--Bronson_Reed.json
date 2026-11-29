@@ -17,7 +17,44 @@
       "authors": 27,
       "botEdits": 0,
       "bytesDelta": 12920,
-      "edits": 79
+      "edits": 79,
+      "topAuthors": [
+        {
+          "author": "TheVoicelessWriter",
+          "edits": 15,
+          "share": 0.19,
+          "bytesDelta": 10920,
+          "bot": false
+        },
+        {
+          "author": "McPhail",
+          "edits": 13,
+          "share": 0.165,
+          "bytesDelta": 504,
+          "bot": false
+        },
+        {
+          "author": "Imdeadinside12",
+          "edits": 8,
+          "share": 0.101,
+          "bytesDelta": 2125,
+          "bot": false
+        },
+        {
+          "author": "Afterdust",
+          "edits": 6,
+          "share": 0.076,
+          "bytesDelta": 882,
+          "bot": false
+        },
+        {
+          "author": "Yesboi544",
+          "edits": 5,
+          "share": 0.063,
+          "bytesDelta": 62,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

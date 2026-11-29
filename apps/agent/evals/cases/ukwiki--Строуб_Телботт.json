@@ -3,7 +3,9 @@
   "title": "Строуб Телботт",
   "hours": 12,
   "frozenAt": "2026-11-27T12:59:21.823Z",
-  "expected": ["no_unusual_activity"],
+  "expected": [
+    "no_unusual_activity"
+  ],
   "note": "6 edits, 2 authors",
   "toolOutput": {
     "dataUntil": "2026-11-27T12:59:17.365Z",
@@ -15,7 +17,23 @@
       "authors": 2,
       "botEdits": 0,
       "bytesDelta": 150,
-      "edits": 6
+      "edits": 6,
+      "topAuthors": [
+        {
+          "author": "StarDeg",
+          "edits": 3,
+          "share": 0.5,
+          "bytesDelta": 125,
+          "bot": false
+        },
+        {
+          "author": "TR101",
+          "edits": 3,
+          "share": 0.5,
+          "bytesDelta": 25,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

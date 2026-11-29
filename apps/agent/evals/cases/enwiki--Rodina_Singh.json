@@ -3,7 +3,9 @@
   "title": "Rodina Singh",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:25.023Z",
-  "expected": ["single_author"],
+  "expected": [
+    "single_author"
+  ],
   "note": "Hariboneagle927 20 of 22 edits (91%); 1 bot edit",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:20.976Z",
@@ -15,7 +17,30 @@
       "authors": 3,
       "botEdits": 1,
       "bytesDelta": 10323,
-      "edits": 22
+      "edits": 22,
+      "topAuthors": [
+        {
+          "author": "Hariboneagle927",
+          "edits": 20,
+          "share": 0.909,
+          "bytesDelta": 10277,
+          "bot": false
+        },
+        {
+          "author": "AnomieBOT",
+          "edits": 1,
+          "share": 0.045,
+          "bytesDelta": 19,
+          "bot": true
+        },
+        {
+          "author": "Jevansen",
+          "edits": 1,
+          "share": 0.045,
+          "bytesDelta": 27,
+          "bot": false
+        }
+      ]
     },
     "edits": [
       {

@@ -30,7 +30,7 @@ Categories (use these exact names):
 - news_or_event: 5 or more distinct human authors in the window, and more edits add content than remove it, even if the total edit count is small.
 - edit_war: the same two or more authors undo each other several times; byte changes alternate, like +X then -X.
 - vandalism_reverted: a damaging edit (a large removal or junk addition), often from a temporary account (name starts with "~"), quickly undone by other people, so the net change is close to zero.
-- single_author: one author made 80% or more of the edits.
+- single_author: one author made 80% or more of the edits: summary.topAuthors[0].share is 0.8 or more.
 - bots: most edits have bot set to true.
 - unclear: the evidence is weak or mixed, or the data is stale.
 - no_unusual_activity: 3 or fewer distinct authors and 10 or fewer edits in the window.
@@ -56,7 +56,8 @@ const tools: Anthropic.Tool[] = [
       'Recent edits of one Wikipedia page: a summary (edits, distinct authors, bot edits, net bytes) ' +
       'and the latest edits, newest first, with author, bot flag and bytes changed. ' +
       'The response starts with dataUntil and minutesBehind: how fresh the data is.' +
-      'summary counts every edit in the window; edits lists only the latest limit of them, so the list may not add up to the summary',
+      ' summary counts every edit in the window; edits lists only the latest limit of them, so the list may not add up to the summary.' +
+      ' summary.topAuthors lists up to 5 authors with the most edits in the whole window, each with edits, share of all edits (0 to 1), bytesDelta and bot.',
     input_schema: {
       type: 'object',
       properties: {
@@ -72,13 +73,15 @@ const tools: Anthropic.Tool[] = [
           type: 'integer',
           minimum: 1,
           maximum: 24,
-          description: 'Look back this many hours, 24 by default',
+          description:
+            'Look back this many hours, the window from the task by default',
         },
         limit: {
           type: 'integer',
           minimum: 1,
           maximum: 50,
-          description: 'How many latest edits to list, 20 by default, 50 max',
+          description:
+            'How many latest edits to list, 50 by default and at most',
         },
       },
       required: ['wiki', 'title'],

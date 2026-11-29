@@ -1,0 +1,215 @@
+{
+  "label": "tool-descriptions",
+  "runs": 3,
+  "summary": {
+    "accuracy": 1,
+    "correctRuns": 33,
+    "totalRuns": 33,
+    "stableCases": 11,
+    "confidenceStableCases": 9,
+    "calibrationIssues": [],
+    "cases": 11,
+    "offScriptToolCalls": 0,
+    "costUsd": 0.032718
+  },
+  "results": [
+    {
+      "name": "enwiki:2026 New Zealand general election",
+      "expected": ["news_or_event", "unclear"],
+      "runs": [
+        {
+          "category": "unclear",
+          "confidence": "low"
+        },
+        {
+          "category": "unclear",
+          "confidence": "low"
+        },
+        {
+          "category": "unclear",
+          "confidence": "low"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:2026 Thanksgiving nor'easter",
+      "expected": ["news_or_event"],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "high"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Candidates of the 2027 New South Wales state election",
+      "expected": ["single_author"],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Can This Love Be Translated?",
+      "expected": ["single_author"],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Deaths in 2026",
+      "expected": ["news_or_event"],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "high"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Edward J. Stellwagen",
+      "expected": ["single_author", "unclear"],
+      "runs": [
+        {
+          "category": "unclear",
+          "confidence": "low"
+        },
+        {
+          "category": "unclear",
+          "confidence": "low"
+        },
+        {
+          "category": "unclear",
+          "confidence": "low"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Grand Theft Auto VI",
+      "expected": ["news_or_event"],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Mass media",
+      "expected": ["unclear", "news_or_event"],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Rodina Singh",
+      "expected": ["single_author"],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        },
+        {
+          "category": "single_author",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "ukwiki:2026 у телебаченні",
+      "expected": ["no_unusual_activity"],
+      "runs": [
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "name": "ukwiki:Строуб Телботт",
+      "expected": ["no_unusual_activity"],
+      "runs": [
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}

@@ -25,16 +25,19 @@ NestJS monorepo ([nest-cli.json](nest-cli.json)):
 | [apps/archiver](apps/archiver)   | Consumes `wiki.changes` and writes each partition's messages to S3 as gzipped NDJSON chunks.                                                                                                                                                                                                                                        |
 | [apps/bursts](apps/bursts)       | Consumes `wiki.changes` and publishes one event to `wiki.bursts` whenever a page is suddenly edited by many different people.                                                                                                                                                                                                       |
 | [apps/live](apps/live)           | Serves both topics to the dashboard over HTTP: `GET /live` streams new edits, new bursts and rolling stats as server-sent events, `GET /bursts` and `GET /stats` return the current state. See [Live](#live).                                                                                                                       |
+| [apps/stats](apps/stats)         | Consumes `wiki.changes` into PostgreSQL in batches of up to 500 and serves reports over HTTP: edits per hour or day (CSV or JSON), the busiest pages, one page's edits with its top authors, how fresh the data is, and the digests that the [agent](apps/agent) writes.                                                            |
 | [libs/kafka](libs/kafka)         | Kafka ports (`MessageProducer`, `MessageConsumerFactory`, `CompactedTopicReader`), a Confluent client implementation and an in-memory fake for tests.                                                                                                                                                                               |
 | [libs/storage](libs/storage)     | `ObjectStorage` port, an S3 implementation (AWS SDK v3) and an in-memory fake for tests.                                                                                                                                                                                                                                            |
 | [libs/health](libs/health)       | `GET /health/live` and `GET /health/ready` ([@nestjs/terminus](https://docs.nestjs.com/recipes/terminus)), used by the Kubernetes probes. Readiness equals liveness on purpose; see the comment in [health.controller.ts](libs/health/src/health.controller.ts).                                                                    |
-| [libs/contracts](libs/contracts) | The types of what the live app returns: `LiveEdit`, `StatsSnapshot`, `LiveStreamEvents`, and `BurstEvent` from libs/kafka. Types only, since the dashboard imports them too.                                                                                                                                                        |
+| [libs/contracts](libs/contracts) | The types the dashboard reads: `LiveEdit`, `StatsSnapshot`, `LiveStreamEvents` and `BurstEvent` (from libs/kafka) from the live app, and the digest (`Digest`, `DigestItem`) from stats. Types only, since the dashboard imports them too.                                                                                          |
 
 Next to it, outside the Nest monorepo:
 
-| Path                 | What it does                                                                            |
-| -------------------- | --------------------------------------------------------------------------------------- |
-| [apps/web](apps/web) | The dashboard: Next.js on top of the live app. A separate npm project, see [Web](#web). |
+| Path                     | What it does                                                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [apps/web](apps/web)     | The dashboard: Next.js on top of the live app and stats. A separate npm project, see [Web](#web).                                                                    |
+| [apps/mcp](apps/mcp)     | MCP server that gives Claude three tools over the stats API: edit counts, the busiest pages and one page's edits. Every answer says how fresh the data is.           |
+| [apps/agent](apps/agent) | LLM agent on the Claude API: investigates the busiest pages and stores a digest for the dashboard. Comes with its own evals, see [apps/agent](apps/agent/README.md). |
 
 ### How the archiver writes chunks
 
