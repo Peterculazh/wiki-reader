@@ -51,14 +51,14 @@ If stats doesn't accept the digest, the run writes it to `digests/` (git-ignored
 - **A failed tool call goes back to the model.** stats answered with an error or is down: the server returns `isError`. The arguments break the schema: the server rejects them before calling stats. Either way the model gets an `is_error` tool result and can try again or decide without the data.
 - **The verdict is a tool call.** `submit_verdict` has `strict: true` and `additionalProperties: false`, so the category is always one of the seven and `evidence` is always an array. A plain-text answer gets a nudge to call it; no verdict after 6 steps is an error, and the digest keeps it as that page's `error`.
 - **Code decides what code can decide.** Defaults live in code, not in the prompt: the agent fills in the task's window when the model leaves `hours` out, and the server lists 50 edits unless asked for fewer. The 3-author filter and the stale-data guard run before any LLM call.
-- **Counting happens in SQL.** `get_page_edits` returns `summary.topAuthors`: the 5 authors with the most edits in the whole window and their share of all edits. The model used to count authors in the edit list, which stops at 50 edits, and got it slightly wrong.
+- **Counting happens in SQL.** `get_page_edits` returns `summary.topAuthors`: the 5 authors with the most edits in the whole window and their share of all edits. The model used to count authors in the edit list, which stops at 50 edits, and got it slightly wrong. The same goes for `summary.addingEdits` and `summary.removingEdits`, the edits that add bytes and the ones that remove them, which the `news_or_event` rule compares.
 - **Tool results are data.** The prompt says so, ahead of sending edit comments, which anyone on Wikipedia can write.
 
 The categories, with the thresholds the evals below settled on:
 
 | Category              | When                                                                             |
 | --------------------- | -------------------------------------------------------------------------------- |
-| `news_or_event`       | 5 or more distinct human authors, and more edits add content than remove it      |
+| `news_or_event`       | 5 or more distinct human authors, and more edits add bytes than remove them      |
 | `single_author`       | one author made 80% or more of the edits                                         |
 | `no_unusual_activity` | 3 or fewer authors and 10 or fewer edits                                         |
 | `edit_war`            | the same authors undo each other several times, bytes alternate like +X, then -X |
@@ -78,14 +78,15 @@ npm test -- apps/agent
 
 Evals are automated tests for the agent's answers: a fixed set of cases with labeled answers, replayed after every change to the prompt, the tools or the model. A unit test checks an exact value, but here the model answers a little differently every time, and "right" is a judgment. So a change is judged by how often the verdicts match the labels and how stable they are across runs, not by one example.
 
-| Path                                                         | What it is                                                       |
-| ------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [evals/cases](evals/cases)                                   | 11 cases the prompt is tuned on                                  |
-| [evals/holdout](evals/holdout)                               | 8 more, labeled before their first run and never used for tuning |
-| [evals/results](evals/results)                               | One JSON report per run, named after its label                   |
-| [src/evals/freeze.ts](src/evals/freeze.ts)                   | Saves what `get_page_edits` returns right now, through MCP       |
-| [src/evals/run.ts](src/evals/run.ts)                         | Replays the cases with the real model                            |
-| [src/evals/add-top-authors.ts](src/evals/add-top-authors.ts) | One-off migration of the frozen cases, see below                 |
+| Path                                                                 | What it is                                                 |
+| -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [evals/cases](evals/cases)                                           | 11 cases the prompt is tuned on                            |
+| [evals/holdout](evals/holdout)                                       | 8 more, labeled before their first run, see Limits         |
+| [evals/results](evals/results)                                       | One JSON report per run, named after its label             |
+| [src/evals/freeze.ts](src/evals/freeze.ts)                           | Saves what `get_page_edits` returns right now, through MCP |
+| [src/evals/run.ts](src/evals/run.ts)                                 | Replays the cases with the real model                      |
+| [src/evals/add-top-authors.ts](src/evals/add-top-authors.ts)         | One-off migration of the frozen cases, see below           |
+| [src/evals/add-edit-directions.ts](src/evals/add-edit-directions.ts) | The same for `addingEdits` and `removingEdits`             |
 
 ### Freeze
 
@@ -115,19 +116,21 @@ node --env-file=.env apps/agent/src/evals/run.ts
 
 ### When the tool's output changes
 
-Frozen cases keep the shape the API had when they were saved, and the same window can't be fetched again. When `page-edits` got `topAuthors`, [add-top-authors.ts](src/evals/add-top-authors.ts) asked Postgres for the window each case was frozen in, checked that the edit and author counts still matched the frozen ones, and only then added the field.
+Frozen cases keep the shape the API had when they were saved, and the same window can't be fetched again. When `page-edits` got `topAuthors`, [add-top-authors.ts](src/evals/add-top-authors.ts) asked Postgres for the window each case was frozen in, checked that the edit and author counts still matched the frozen ones, and only then added the field. [add-edit-directions.ts](src/evals/add-edit-directions.ts) did the same for `addingEdits` and `removingEdits`, and where the frozen list holds every edit of the window, it also checked the counts against the list.
 
 ### Results so far
 
-| Report                | What changed                                          | Cases (11 × 3)                          | Holdout (8 × 3)                                            |
-| --------------------- | ----------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------- |
-| `baseline`            |                                                       | 85%, 9/11 stable                        |                                                            |
-| `thresholds`          | Numbers instead of "almost all", "few", "a few hours" | 100%, 11/11 stable                      | 100%, 8/8 stable                                           |
-| `top-authors-data`    | `topAuthors` in the tool output, prompt unchanged     | 100%, 11/11 stable                      | 100%, 8/8 stable                                           |
-| `top-authors-prompt`  | The prompt points at `summary.topAuthors`             | 100%, 10/11 stable                      | 100%, 8/8 stable                                           |
-| `confidence-baseline` | Confidence checks in the report                       | 100%, 11/11; confidence 10/11, 0 issues | 100%, 8/8; confidence 7/8, 0 issues                        |
-| `tool-descriptions`   | The tool description: what summary counts, defaults   | 100%, 11/11; confidence 9/11, 0 issues  | 100%, 8/8; confidence 7/8, 1 issue                         |
-| `mcp-tools`           | Tool definitions from the MCP server                  | 100%, 11/11; confidence 11/11, 0 issues | two runs: 96%, 7/8 and 100%, 8/8; confidence 7/8, 0 issues |
+| Report                   | What changed                                                        | Cases (11 × 3)                          | Holdout (8 × 3)                                            |
+| ------------------------ | ------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------- |
+| `baseline`               |                                                                     | 85%, 9/11 stable                        |                                                            |
+| `thresholds`             | Numbers instead of "almost all", "few", "a few hours"               | 100%, 11/11 stable                      | 100%, 8/8 stable                                           |
+| `top-authors-data`       | `topAuthors` in the tool output, prompt unchanged                   | 100%, 11/11 stable                      | 100%, 8/8 stable                                           |
+| `top-authors-prompt`     | The prompt points at `summary.topAuthors`                           | 100%, 10/11 stable                      | 100%, 8/8 stable                                           |
+| `confidence-baseline`    | Confidence checks in the report                                     | 100%, 11/11; confidence 10/11, 0 issues | 100%, 8/8; confidence 7/8, 0 issues                        |
+| `tool-descriptions`      | The tool description: what summary counts, defaults                 | 100%, 11/11; confidence 9/11, 0 issues  | 100%, 8/8; confidence 7/8, 1 issue                         |
+| `mcp-tools`              | Tool definitions from the MCP server                                | 100%, 11/11; confidence 11/11, 0 issues | two runs: 96%, 7/8 and 100%, 8/8; confidence 7/8, 0 issues |
+| `adding-removing-data`   | `addingEdits`, `removingEdits` in the tool output, prompt unchanged | 100%, 11/11; confidence 10/11, 0 issues | 92%, 7/8; confidence 7/8, 0 issues                         |
+| `adding-removing-prompt` | The `news_or_event` rule and the tool description name them         | 100%, 11/11; confidence 10/11, 0 issues | 100%, 8/8; confidence 7/8, 0 issues                        |
 
 What they show:
 
@@ -135,10 +138,11 @@ What they show:
 - **The data helped, the prompt hint didn't.** With exact shares from SQL, "Can This Love Be Translated?" (80 edits, 50 of them listed) went from medium, medium, low to high three times, before the prompt mentioned the new field. Pointing the prompt at it added nothing measurable beyond run-to-run noise.
 - **Confidence was left as it is.** It is low on borderline cases and medium or high on clear ones; what moves is high versus medium on clear cases. Exact thresholds would turn it into a formula, and a formula belongs in code, not in the model.
 - **Moving the tool to the MCP server changed nothing measurable.** Accuracy, stability and cost stayed within run-to-run noise, and the now required `hours` brought no off-script calls. The one miss in 48 holdout runs, Alpöge's proof as `news_or_event`, took the positive net bytes (+248) for more additions than removals, while 14 edits removed content and 13 added it.
+- **The counts changed how the model argues.** With `addingEdits` and `removingEdits` in the output, 20 of 21 `news_or_event` summaries compared them; in `mcp-tools`, counting by hand, 11 of 31 did. Alpöge's proof (14 removing edits, 13 adding) went to `vandalism_reverted` and `edit_war` in two of three runs with the data alone, and to `unclear` three times out of three once the rule named the fields. Three runs each can't tell that apart from noise. The rule names the fields anyway: on a page with more than 50 edits, only they can answer it.
 
 ### Limits
 
-- 19 cases in all, and none yet for `edit_war`, `vandalism_reverted` or `bots`.
-- `news_or_event` compares the edits that add content with the ones that remove it. `summary` doesn't count them, so the model counts by hand in the edit list, which stops at 50 edits.
+- 19 cases in all, and none yet for `edit_war`, `vandalism_reverted` or `bots`. Their rules still go by words like "several times" and "quickly", and there is nothing yet to set numbers on.
+- The holdout is no longer untouched: it was run after every change, and the counts in `summary` came from a miss on it (Alpöge's proof). A fresh set, labeled before its first run, would be a cleaner check.
 - The frozen answers skip the server's argument checks: a call with `limit` above 50 gets the frozen answer in an eval and a validation error in production.
 - The labels follow the same thresholds as the prompt. The holdout shows that the model applies them consistently to new data, not that they are what a reader wants: steady edits by many people on a popular article, like "Mass media", count as `news_or_event`.

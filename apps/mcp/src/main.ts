@@ -57,7 +57,8 @@ serveStdio(() => {
         'and the latest edits, newest first, with author, bot flag and bytes changed. ' +
         'The response starts with dataUntil and minutesBehind: how fresh the data is. ' +
         'summary counts every edit in the window; edits lists only the latest limit of them, so the list may not add up to the summary. ' +
-        'summary.topAuthors lists up to 5 authors with the most edits in the whole window, each with edits, share of all edits (0 to 1), bytesDelta and bot.',
+        'summary.topAuthors lists up to 5 authors with the most edits in the whole window, each with edits, share of all edits (0 to 1), bytesDelta and bot. ' +
+        'summary.addingEdits and summary.removingEdits count the edits in the whole window that add bytes and that remove them; an edit that changes nothing is in neither.',
       inputSchema: z.object({
         wiki: z.string().min(1).describe('Wiki id, e.g. "ukwiki" or "enwiki"'),
         title: z

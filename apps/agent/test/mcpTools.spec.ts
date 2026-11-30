@@ -49,6 +49,7 @@ describe('connectMcpTools', () => {
   it('Should give the model only get_page_edits, as the server defines it', () => {
     expect(mcp.tools.map((tool) => tool.name)).toEqual(['get_page_edits']);
     expect(mcp.tools[0].description).toContain('summary.topAuthors');
+    expect(mcp.tools[0].description).toContain('summary.addingEdits');
     expect(mcp.tools[0].input_schema.required).toEqual([
       'wiki',
       'title',

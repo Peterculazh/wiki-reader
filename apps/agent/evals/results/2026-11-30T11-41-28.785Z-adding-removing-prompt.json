@@ -1,0 +1,273 @@
+{
+  "label": "adding-removing-prompt",
+  "runs": 3,
+  "summary": {
+    "accuracy": 1,
+    "correctRuns": 33,
+    "totalRuns": 33,
+    "stableCases": 11,
+    "confidenceStableCases": 10,
+    "calibrationIssues": [],
+    "cases": 11,
+    "offScriptToolCalls": 0,
+    "costUsd": 0.030753
+  },
+  "results": [
+    {
+      "name": "enwiki:2026 New Zealand general election",
+      "expected": [
+        "news_or_event",
+        "unclear"
+      ],
+      "runs": [
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "The page had 44 edits by 21 human authors in the last 12 hours (data is current, 0 minutes behind), with a net change of -1206 bytes. No single pattern dominates: the activity is spread across many editors, removals slightly outnumber additions, and the few large swings do not form a clear vandalism, edit war, or news-driven pattern."
+        },
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "The page had 44 edits by 21 distinct human authors in the last 12 hours (data is fresh, 0 minutes behind), with a net change of -1206 bytes. No single pattern dominates: it is not clearly news_or_event (19 adding edits vs 20 removing), not an edit war, not single_author, and not vandalism_reverted."
+        },
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "The page had 44 non-bot edits by 21 authors in the last 12 hours (data is current, minutesBehind 0), with a net change of -1206 bytes. No single pattern dominates: activity is spread across many authors, the largest contributor is Dhantegge at 25% (11 edits, +3015 bytes), and removals (20 edits) slightly outnumber additions (19), so it does not match the news pattern. A short back-and-forth between Kanayoko and TheLoyalOrder (+22/-22 around 04:46-04:51) is too small to call an edit war."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:2026 Thanksgiving nor'easter",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Over the last 12 hours the page drew 32 edits from 9 human authors, with a net gain of +6,807 bytes, mostly growth edits rather than reverts. This fits a news-driven content build-up; the data is fresh (minutesBehind 0)."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "high",
+          "summary": "The page drew 32 edits from 9 distinct human authors in the last 12 hours, with more byte-adding edits (22) than removing ones (8) and a net gain of +6,807 bytes. That pattern of many contributors adding content, with no reverts or back-and-forth, fits a news-driven content update rather than vandalism or an edit war. The data is fresh (minutesBehind: 0)."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Over the last 12 hours the page had 32 edits from 9 distinct human authors, with mostly additions (22 adding vs 8 removing) and a net gain of +6,807 bytes. No bots and no alternating revert pattern, which fits a page growing with new content during an active news event rather than vandalism or a edit war. The data is fresh (0 minutes behind)."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Candidates of the 2027 New South Wales state election",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours the page had 25 edits by 3 human authors, and one author, Carmen the Third, made 21 of them (84%). The edits are mostly steady, similar-sized additions, so this is one editor building the page rather than a conflict or vandalism."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, 25 edits came from 3 authors, and one author, Carmen the Third, made 21 of them (84%). The edits were mostly small additions of about 170 to 200 bytes each, with a net change of +4,868 bytes, which looks like one editor steadily building the page rather than vandalism or a reversion war. The data is current (minutesBehind 0)."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours the page had 25 edits from 3 human authors, and one author, Carmen the Third, made 84% of them. Their edits are mostly small, steady additions (about 170 to 200 bytes each) made every few minutes, with no reverts or back-and-forth. The data is fresh (minutesBehind 0)."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Can This Love Be Translated?",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Can This Love Be Translated?\" had 80 edits, and one account, Preferwiki, made 79 of them (98.8%). The edits are mostly small byte changes that go up and down, with a net change of -233 bytes, so this looks like one editor doing continuous incremental work rather than a dispute or vandalism. Data is current (minutesBehind 0)."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Almost all of the 80 edits in the last 12 hours came from one account, Preferwiki (79 edits, 98.8%). The byte changes are mostly small and net to -233 bytes, so this looks like one editor making many small revisions rather than a multi-author dispute or vandalism."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, the page had 80 edits from just 2 human authors, and one author, Preferwiki, made 79 of them (98.8%). Net change was small (-233 bytes), and the data is fresh (minutesBehind 0)."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Deaths in 2026",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Deaths in 2026\" on enwiki had 21 edits by 12 distinct human authors in the last 12 hours, with a net gain of +3,767 bytes. Most edits add content (17 adding vs 4 removing), which fits the news_or_event pattern. The data is fresh (minutesBehind 0)."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Deaths in 2026\" had 21 edits by 12 distinct human authors in the last 12 hours, with net growth of +3,767 bytes, 17 adding edits versus 4 removing. This fits the news_or_event pattern (many authors, more additions than removals), consistent with routine additions of recent deaths rather than conflict or vandalism; no bots were involved and the data is current (minutesBehind 0)."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Deaths in 2026\" had 21 human edits from 12 distinct authors in the last 12 hours, with mostly small additions (17 adding edits vs 4 removing) and a net gain of +3,767 bytes. This fits the news_or_event pattern (5+ distinct human authors, more adding than removing edits). The data is fresh (minutesBehind 0), and no bots, edit wars, or vandalism pattern is visible."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Edward J. Stellwagen",
+      "expected": [
+        "single_author",
+        "unclear"
+      ],
+      "runs": [
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "Edward J. Stellwagen had 25 edits from 4 human authors in the last 12 hours, net +5,933 bytes, with no removals at all. The activity looks like one contributor (PRRfan) expanding the article, but no category fits cleanly: PRRfan's 64% share is below the 80% single_author threshold, and 4 authors is below the 5-author news_or_event threshold. The data is fresh (minutesBehind 0)."
+        },
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "Edward J. Stellwagen had 25 edits by 4 human authors in the last 12 hours, net +5,933 bytes, with no removals and no bots. The activity is mostly one editor building up the article (PRRfan, 16 edits, 64%, after creating the page at 03:44), which fits none of the categories cleanly. Data is fresh (0 minutes behind)."
+        },
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "Edward J. Stellwagen had 25 edits by 4 human authors in the last 12 hours (data is current, 0 minutes behind). The activity is almost entirely additive growth with no reverts, but no single category fits cleanly: PRRfan's 64% share falls short of the 80% single_author threshold, and 4 authors is below the 5 needed for news_or_event."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Grand Theft Auto VI",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "The article had 43 edits from 11 distinct human authors in the last 12 hours, with data current (0 minutes behind). Most bytes were added (25 adding edits vs 13 removing, net +18,640 bytes), which fits the news_or_event pattern, though one author dominates the activity."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "The page had 43 edits by 11 human authors in the last 12 hours, with a net gain of 18,640 bytes and more adding edits (25) than removing ones (13). The data is fresh (0 minutes behind), so this looks like a broad, content-building burst rather than vandalism or an edit war, though Davide King made most of the edits."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "The \"Grand Theft Auto VI\" page had 43 edits by 11 distinct human authors in the last 12 hours, with data current (0 minutes behind). The net change is +18,640 bytes, with 25 edits adding bytes versus 13 removing, which fits the news_or_event pattern of broad, mostly additive editing. Davide King made the most edits (24, 56%), so the activity is not a single-author or edit-war pattern."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Mass media",
+      "expected": [
+        "unclear",
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Mass media\" had 28 edits by 16 distinct human authors in the last 12 hours, with no bots, and the data is current (minutesBehind 0). The activity is diffuse rather than a single event, and the net change is +4,348 bytes. It meets the news_or_event rule (5+ authors, more adding than removing edits), though no single news-driven spike is visible. Edit war and vandalism patterns do not fit: no two authors alternate reverts, and the largest removals are small."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Mass media\" had 28 edits by 16 distinct human authors in the last 12 hours, with more adding edits (18) than removing ones (10) and a net gain of +4,348 bytes. No bots were involved, and no two accounts repeatedly reverted each other, so this looks like broad, mostly additive editing rather than an edit war or vandalism. The data is current (minutesBehind 0)."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Mass media\" had 28 edits by 16 distinct human authors in the last 12 hours (data is current, 0 minutes behind), with a net +4,348 bytes. The edits are spread across many authors with no bots, and adding edits (18) outnumber removing edits (10), which matches the news_or_event rule. The activity is modest and no single news event is visible in the data, so confidence is medium."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Rodina Singh",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Rodina Singh\" on enwiki had 22 edits from 3 authors, and one author, Hariboneagle927, made 20 of them (90.9%). Nearly all of that author's edits added content, mostly in a burst on 2026-11-27 between about 03:11 and 03:42 UTC, after the page was created at 02:59 UTC. The data is current (0 minutes behind)."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Rodina Singh\" had 22 edits, and 20 of them (91%) came from one human account, Hariboneagle927, which created the page and then kept expanding it. The data is fresh (minutesBehind 0), so this is current activity."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Rodina Singh\" on enwiki had 22 edits, and one human editor, Hariboneagle927, made 20 of them (90.9%). The data is current (minutesBehind 0). The activity is mostly the author building out the page, not reverts or vandalism."
+        }
+      ]
+    },
+    {
+      "name": "ukwiki:2026 у телебаченні",
+      "expected": [
+        "no_unusual_activity"
+      ],
+      "runs": [
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "Only 4 edits by 3 authors on \"2026 у телебаченні\" in the last 12 hours, with fresh data (0 minutes behind). That is well below any threshold for unusual activity, so there is nothing to explain."
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "Only 4 edits by 3 distinct authors in the last 12 hours on \"2026 у телебаченні\", with a net change of +267 bytes. The data is fresh (minutesBehind: 0), and the activity falls well below the threshold for unusual editing."
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "\"2026 у телебаченні\" had only 4 edits in the last 12 hours from 3 distinct authors, with a net change of +267 bytes. The data is current (minutesBehind 0), and the activity is well below any unusual-activity threshold."
+        }
+      ]
+    },
+    {
+      "name": "ukwiki:Строуб Телботт",
+      "expected": [
+        "no_unusual_activity"
+      ],
+      "runs": [
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "The article \"Строуб Телботт\" on ukwiki had only 6 edits in the last 12 hours from 2 human authors, with a net change of +150 bytes. That is below every threshold for unusual activity, and the data is current (minutesBehind 0)."
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "The ukwiki page \"Строуб Телботт\" had only 6 edits by 2 human authors in the last 12 hours, with a net change of +150 bytes. The data is current (minutesBehind 0), and the activity is small and spread out, not a burst, so it does not match any unusual pattern."
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "The ukwiki article \"Строуб Телботт\" had only 6 edits in the last 12 hours by 2 human authors, with a net change of +150 bytes. This is a low, routine level of activity, and the data is current (minutesBehind 0)."
+        }
+      ]
+    }
+  ]
+}
