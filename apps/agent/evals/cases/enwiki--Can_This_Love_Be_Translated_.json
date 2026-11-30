@@ -3,7 +3,9 @@
   "title": "Can This Love Be Translated?",
   "hours": 12,
   "frozenAt": "2026-11-27T13:14:25.372Z",
-  "expected": ["single_author"],
+  "expected": [
+    "single_author"
+  ],
   "note": "Preferwiki 79 of 80 edits (98.8%) per topAuthors",
   "toolOutput": {
     "dataUntil": "2026-11-27T13:14:21.973Z",
@@ -31,7 +33,9 @@
           "bytesDelta": 0,
           "bot": false
         }
-      ]
+      ],
+      "addingEdits": 37,
+      "removingEdits": 31
     },
     "edits": [
       {
