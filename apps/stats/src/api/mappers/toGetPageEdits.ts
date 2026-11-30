@@ -20,6 +20,8 @@ export type GetPageEdits = {
       bytesDelta: number;
       bot: boolean;
     }[];
+    addingEdits: number;
+    removingEdits: number;
   };
   edits: {
     time: string;
@@ -47,6 +49,8 @@ export function toGetPageEdits(
       botEdits: Number(summary.bot_edits),
       bytesDelta: Number(summary.bytes_delta),
       edits: Number(summary.edits),
+      addingEdits: Number(summary.adding_edits),
+      removingEdits: Number(summary.removing_edits),
       topAuthors: topAuthors.map((row) => ({
         author: row.author,
         edits: Number(row.edits),
