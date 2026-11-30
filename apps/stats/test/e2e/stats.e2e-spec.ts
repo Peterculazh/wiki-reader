@@ -180,6 +180,8 @@ describe('Stats (e2e): POSITIVE', () => {
           authors: 2,
           botEdits: 0,
           bytesDelta: -200,
+          addingEdits: 1,
+          removingEdits: 1,
           topAuthors: [
             {
               author: 'Andrii',
@@ -248,6 +250,8 @@ describe('Stats (e2e): POSITIVE', () => {
         authors: 0,
         botEdits: 0,
         bytesDelta: 0,
+        addingEdits: 0,
+        removingEdits: 0,
         topAuthors: [],
       });
       expect(res.body.edits).toEqual([]);

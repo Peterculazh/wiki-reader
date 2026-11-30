@@ -1,0 +1,201 @@
+{
+  "label": "mcp-tools",
+  "runs": 3,
+  "summary": {
+    "accuracy": 1,
+    "correctRuns": 24,
+    "totalRuns": 24,
+    "stableCases": 8,
+    "confidenceStableCases": 7,
+    "calibrationIssues": [],
+    "cases": 8,
+    "offScriptToolCalls": 0,
+    "costUsd": 0.023528
+  },
+  "results": [
+    {
+      "name": "enwiki:Alpöge's proof of the Riemann hypothesis",
+      "expected": [
+        "unclear"
+      ],
+      "runs": [
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "The page had 29 edits by 9 human authors in the last 12 hours, with a net change of only +248 bytes. The pattern is mixed: temporary-account removals, restorations, and many small trims by Renerpho do not clearly match one category, and no two authors clearly undo each other repeatedly. Data is fresh (minutesBehind 0), so staleness does not apply."
+        },
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "29 edits by 9 human authors over the last 12 hours (no bots), net +248 bytes. No single pattern dominates: the activity mixes temporary-account and other removals with restorations and small tweaks, so it does not clearly fit vandalism-revert, edit war, news/event, or single-author patterns. Data is current (minutesBehind 0)."
+        },
+        {
+          "category": "unclear",
+          "confidence": "low",
+          "summary": "The page had 29 edits from 9 distinct human authors in the last 12 hours, with no bots, and net +248 bytes. Data is fresh (minutesBehind 0). No single pattern dominates: activity is spread across many editors with mixed additions and removals, so it does not cleanly fit edit_war, vandalism_reverted, or news_or_event."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Andrea Stewart-Cousins",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "The page had 34 edits from 14 distinct human authors in the last 12 hours, with a net gain of +8,740 bytes, driven mainly by one large addition from Another Believer. No edit-war or vandalism pattern is visible: no large removal was undone, and no single author dominates. The pattern fits news-driven editing, though the data cannot confirm the cause."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Over the last 12 hours \"Andrea Stewart-Cousins\" had 34 edits from 14 distinct human authors, with a net gain of +8,740 bytes, and no bot edits. The activity is spread across many people rather than one editor or a revert cycle, and most edits add content, which fits the news_or_event pattern. The largest single change was one large content addition, so this is a medium-confidence call."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "The page had 34 edits from 14 distinct human authors in the last 12 hours, with a net gain of +8,740 bytes, and most edits add content. The biggest single change was a +8,719-byte addition by Another Believer, so the activity looks like content growth rather than vandalism or a revert war, though it is not a clear-cut pattern."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Bronson Reed",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Bronson Reed had 79 edits in the last 12 hours from 27 distinct human authors, with no bots, and the net change was +12,920 bytes. The pattern fits news_or_event: many authors, and most edits add content. The data is current (minutesBehind 0). It is not single_author, since the top author has only 19% of edits, and I saw no clear edit war or vandalism cycle."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Bronson Reed had 79 edits in the last 12 hours from 27 distinct human authors, with no bots, and a net gain of +12,920 bytes. The activity is spread across many editors and mostly adds content, with no sign of a back-and-forth revert pattern. The data is fresh (minutesBehind 0)."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Bronson Reed had 79 edits by 27 distinct human authors in the last 12 hours, with a net gain of +12,920 bytes. Data is fresh (0 minutes behind). The pattern fits broad activity with more content added than removed, not a single-author run, edit war, or vandalism cycle."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Flag of Ukraine",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours (data current, 0 minutes behind), \"Flag of Ukraine\" had 12 edits by 2 authors. User Amitchell125 made 11 of them (91.7%), almost all small removals, netting -471 bytes; the only other edit was a +19-byte bot edit by AnomieBOT. This is dominated by one human editor, not a revert cycle or vandalism."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Flag of Ukraine\" on enwiki had 12 edits from 2 authors, and one human editor, Amitchell125, made 11 of them (91.7%). The net change is small (-452 bytes), and the activity is mostly removals in a burst between about 08:03 and 08:49 UTC. Data is fresh (minutesBehind 0)."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Flag of Ukraine\" had 12 edits from 2 authors, and one human editor, Amitchell125, made 11 of them (91.7%). Most of that editor's edits were small removals, and the net change was -452 bytes. Data is fresh (minutesBehind 0)."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Hurricane Katrina",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Hurricane Katrina\" on enwiki had 23 edits from 2 authors, and one human editor, OneFortyTwoK, made 22 of them (95.7%). The data is fresh (minutesBehind 0), so the activity is best classified as single-author."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Hurricane Katrina\" got 23 edits, and one human account, OneFortyTwoK, made 22 of them (95.7%). Data is current (minutesBehind 0). The pattern is one editor working the article in many small edits, not a multi-user conflict."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours, \"Hurricane Katrina\" had 23 edits, almost all by one human editor, OneFortyTwoK (22 edits, 95.7%). The data is fresh (minutesBehind 0), so the classification is based on current activity."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Konstantin Lifschitz",
+      "expected": [
+        "news_or_event"
+      ],
+      "runs": [
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Over the last 12 hours, \"Konstantin Lifschitz\" got 38 edits from 6 distinct human authors (no bots), with a net gain of +4,863 bytes. Most edits add content, with no sign of reverts or vandalism, so this looks like a multi-editor content-building burst rather than an edit war or vandalism. The data does not show what external event drove it."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "Konstantin Lifschitz had 38 edits by 6 human authors in the last 12 hours (data current, 0 minutes behind), with a net gain of +4,863 bytes. Most edits add content, with no bots and no alternating revert pattern, so this fits the news_or_event rule best, though the activity is spread across several editors rather than a clear single event."
+        },
+        {
+          "category": "news_or_event",
+          "confidence": "medium",
+          "summary": "\"Konstantin Lifschitz\" had 38 non-bot edits by 6 distinct human authors in the last 12 hours, with a net gain of +4,863 bytes, so the activity is mostly content addition rather than reverting. The data does not show what triggered it, and the page is not clearly an edit war or vandalism pattern."
+        }
+      ]
+    },
+    {
+      "name": "enwiki:Prehistoric human impacts on the environment",
+      "expected": [
+        "single_author"
+      ],
+      "runs": [
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours the page had 17 edits from 4 human authors, and Noleander made 14 of them (82%). The edits were small, with a net change of +171 bytes, so this looks like one editor working on the article in a session rather than a conflict or vandalism. The data is current (minutesBehind 0)."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours the page had 17 edits from 4 human authors, and one author, Noleander, made 14 of them (82%). The edits are small, mostly incremental, and net only +171 bytes, with no sign of reverts or back-and-forth. The data is fresh (minutesBehind 0)."
+        },
+        {
+          "category": "single_author",
+          "confidence": "high",
+          "summary": "Over the last 12 hours the page had 17 edits by 4 human authors, and Noleander made 14 of them (82%). The net change was only +171 bytes, made of many small edits, so this looks like one editor doing sustained work rather than a dispute or vandalism. The data is current (minutesBehind 0)."
+        }
+      ]
+    },
+    {
+      "name": "ukwiki:Кіровоградська область",
+      "expected": [
+        "no_unusual_activity"
+      ],
+      "runs": [
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "The page had only 4 edits by 3 distinct authors in the last 12 hours, with fresh data (minutesBehind 0). That is below the thresholds for unusual activity, so nothing abnormal is happening on this page."
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "high",
+          "summary": "The article had only 4 edits by 3 distinct authors in the last 12 hours, which is below the activity threshold. The data is fresh (minutesBehind 0), and none of the edits look like an edit war or vandalism cycle."
+        },
+        {
+          "category": "no_unusual_activity",
+          "confidence": "medium",
+          "summary": "The page had only 4 edits by 3 distinct authors in the last 12 hours, with a net change of +1,699 bytes. That is below the threshold for unusual activity, and the data is current (minutesBehind 0). The two temporary accounts' edits are mixed in direction, so there is no sign of a revert cycle or a vandalism-and-revert pattern."
+        }
+      ]
+    }
+  ]
+}

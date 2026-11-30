@@ -94,6 +94,15 @@ export type DigestItem = {
     evidence: string[];
   };
   error?: string;
+  /** Who made the edits in the digest window, as get_page_edits returned it. Digests before it was recorded don't have it */
+  topAuthors?: {
+    author: string;
+    edits: number;
+    /** Of all edits in the window, 0 to 1 */
+    share: number;
+    bytesDelta: number;
+    bot: boolean;
+  }[];
 };
 
 /** GET /reports/digests/latest of apps/stats */

@@ -6,7 +6,14 @@ describe('toGetPageEdits', () => {
       'ukwiki',
       'Київ',
       24,
-      { edits: '5', authors: '4', bot_edits: '1', bytes_delta: '-950' },
+      {
+        edits: '5',
+        authors: '4',
+        bot_edits: '1',
+        bytes_delta: '-950',
+        adding_edits: '3',
+        removing_edits: '1',
+      },
       [
         {
           event_time: new Date('2026-11-23T12:17:37.586Z'),
@@ -50,6 +57,8 @@ describe('toGetPageEdits', () => {
         authors: 4,
         botEdits: 1,
         bytesDelta: -950,
+        addingEdits: 3,
+        removingEdits: 1,
         topAuthors: [
           {
             author: 'Andrii',

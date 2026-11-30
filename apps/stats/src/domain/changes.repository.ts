@@ -51,6 +51,8 @@ export type PageEditsSummaryRow = {
   authors: string;
   bot_edits: string;
   bytes_delta: string;
+  adding_edits: string;
+  removing_edits: string;
 };
 
 export type PageEditRow = {
@@ -188,7 +190,9 @@ ORDER BY
     const SUMMARY_SQL = `SELECT count(*)                    AS edits,
        count(DISTINCT author)      AS authors,
        count(*) FILTER (WHERE bot) AS bot_edits,
-       COALESCE(sum(length_new - COALESCE(length_old, 0)), 0) AS bytes_delta
+       COALESCE(sum(length_new - COALESCE(length_old, 0)), 0) AS bytes_delta,
+       count(*) FILTER (WHERE length_new > COALESCE(length_old, 0)) AS adding_edits,
+       count(*) FILTER (WHERE length_new < COALESCE(length_old, 0)) AS removing_edits
   FROM changes
  WHERE wiki = $1
    AND title = $2

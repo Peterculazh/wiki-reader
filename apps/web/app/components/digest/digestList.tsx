@@ -34,7 +34,10 @@ const CATEGORY: Record<DigestCategory, Chip> = {
   },
 };
 
-const FAILED: Chip = { label: 'Failed', className: 'bg-[#1E2330] text-[#9AA3B2]' };
+const FAILED: Chip = {
+  label: 'Failed',
+  className: 'bg-[#1E2330] text-[#9AA3B2]',
+};
 
 const ORDER = Object.keys(CATEGORY);
 
@@ -206,6 +209,9 @@ function DigestDetails({ item, digest }: { item: DigestItem; digest: Digest }) {
           <p className="mb-4 text-sm leading-relaxed text-[#C9D1DD]">
             {verdict.summary}
           </p>
+          {item.topAuthors && item.topAuthors.length > 0 && (
+            <TopAuthors authors={item.topAuthors} />
+          )}
           <div className="mb-1 text-sm font-semibold">Evidence</div>
           <ul className="flex flex-col divide-y divide-[#171A22]">
             {verdict.evidence.map((line, i) => (
@@ -226,6 +232,45 @@ function DigestDetails({ item, digest }: { item: DigestItem; digest: Digest }) {
         {digest.dataUntil &&
           ` · data until ${when.format(new Date(digest.dataUntil))}`}
       </div>
+    </div>
+  );
+}
+
+// Who made the edits in the digest window: the numbers behind single_author
+// and news_or_event, with each author's share of all edits as a bar
+function TopAuthors({
+  authors,
+}: {
+  authors: NonNullable<DigestItem['topAuthors']>;
+}) {
+  return (
+    <div className="mb-4">
+      <div className="mb-2 text-sm font-semibold">Top authors</div>
+      <ul className="flex flex-col gap-2.5">
+        {authors.map((author) => (
+          <li key={author.author} className="text-[13px]">
+            <div className="mb-1 flex items-center justify-between gap-3">
+              <span className="flex min-w-0 items-center gap-1.5 text-[#C9D1DD]">
+                <span className="truncate">{author.author}</span>
+                {author.bot && (
+                  <span className="shrink-0 rounded-[6px] bg-violet-950 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-violet-300">
+                    bot
+                  </span>
+                )}
+              </span>
+              <span className="shrink-0 text-xs tabular-nums text-[#9AA3B2]">
+                {`${author.edits} ${author.edits === 1 ? 'edit' : 'edits'} · ${Math.round(author.share * 100)}%`}
+              </span>
+            </div>
+            <div className="h-1.5 rounded-full bg-[#1E2330]">
+              <div
+                className="h-1.5 rounded-full bg-[#9DBBFF]"
+                style={{ width: `${author.share * 100}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

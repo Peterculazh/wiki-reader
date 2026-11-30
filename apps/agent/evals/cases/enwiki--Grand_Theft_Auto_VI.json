@@ -54,7 +54,9 @@
           "bytesDelta": 77,
           "bot": false
         }
-      ]
+      ],
+      "addingEdits": 25,
+      "removingEdits": 13
     },
     "edits": [
       {

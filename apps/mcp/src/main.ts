@@ -50,25 +50,44 @@ serveStdio(() => {
     'get_page_edits',
     {
       title: 'Edits of one Wikipedia page',
+      // The wording the agent's evals settled on: the agent takes this tool
+      // from here, so a change to it is a change to the agent's prompt
       description:
-        'Edits of page, authors of edits, changes in bytes. Newest edits are first.' +
-        'Use it to find who changes page and why and how page has been edited.' +
-        'Use wiki and title that get_top_pages provided',
+        'Recent edits of one Wikipedia page: a summary (edits, distinct authors, bot edits, net bytes) ' +
+        'and the latest edits, newest first, with author, bot flag and bytes changed. ' +
+        'The response starts with dataUntil and minutesBehind: how fresh the data is. ' +
+        'summary counts every edit in the window; edits lists only the latest limit of them, so the list may not add up to the summary. ' +
+        'summary.topAuthors lists up to 5 authors with the most edits in the whole window, each with edits, share of all edits (0 to 1), bytesDelta and bot. ' +
+        'summary.addingEdits and summary.removingEdits count the edits in the whole window that add bytes and that remove them; an edit that changes nothing is in neither.',
       inputSchema: z.object({
-        hours: z.number().int().min(1).max(24).default(1),
-        limit: z.number().int().min(1).max(50).default(10),
-        wiki: z.string(),
-        title: z.string().describe('Exact as returned by get_top_pages'),
+        wiki: z.string().min(1).describe('Wiki id, e.g. "ukwiki" or "enwiki"'),
+        title: z
+          .string()
+          .min(1)
+          .describe('Exact page title, as get_top_pages returns it'),
+        // No default: the window is the question's, so the caller always says it
+        hours: z
+          .number()
+          .int()
+          .min(1)
+          .max(24)
+          .describe('Look back this many hours'),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(50)
+          .default(50)
+          .describe('How many latest edits to list, 50 by default and at most'),
       }),
     },
-    async ({ hours, limit, wiki, title }) => {
+    async ({ wiki, title, hours, limit }) => {
       const params = new URLSearchParams({
+        wiki,
+        title,
         hours: String(hours),
         limit: String(limit),
-        wiki: String(wiki),
-        title: String(title),
       });
-      if (wiki) params.set('wiki', wiki);
       return callStats(`/reports/page-edits?${params}`);
     },
   );

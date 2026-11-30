@@ -10,14 +10,6 @@ export async function getJson(path: string) {
   return response.json();
 }
 
-export async function callStats(path: string) {
-  const [data, status] = await Promise.all([
-    getJson(path),
-    getJson('/reports/status'),
-  ]);
-  return JSON.stringify({ ...status, ...data });
-}
-
 export async function postJson(path: string, body: unknown) {
   const response = await fetch(`${STATS_URL}${path}`, {
     method: 'POST',

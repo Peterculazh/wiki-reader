@@ -1,4 +1,5 @@
-// Replays every labeled case RUNS times. The model is the real one, but
+// Replays every labeled case RUNS times. The model is the real one, and it
+// gets the tool definitions from the MCP server, as in the digest. But
 // get_page_edits answers from the frozen file instead of stats, so the runs
 // differ only because of the model and our prompt or code. Prints a table and
 // saves a report, to compare the next change against.
@@ -14,6 +15,7 @@ import {
   type ToolRunner,
   type Usage,
 } from '../investigate.ts';
+import { connectMcpTools } from '../mcpTools.ts';
 
 const CASES_DIR = process.env.EVAL_CASES ?? 'apps/agent/evals/cases';
 const RESULTS_DIR = 'apps/agent/evals/results';
@@ -31,7 +33,7 @@ type EvalCase = {
   toolOutput: unknown;
 };
 
-type Verdict = { category: string; confidence: string };
+type Verdict = { category: string; confidence: string; summary: string };
 type Run = Verdict | { error: string };
 
 const usage: Usage = { inputTokens: 0, outputTokens: 0 };
@@ -41,6 +43,9 @@ let offScript = 0;
 const files = (await readdir(CASES_DIR)).filter((file) =>
   file.endsWith('.json'),
 );
+// Only for the definitions: no tool call goes to the server, so stats doesn't
+// have to run
+const mcp = await connectMcpTools();
 for (const file of files) {
   const testCase: EvalCase = JSON.parse(
     await readFile(`${CASES_DIR}/${file}`, 'utf8'),
@@ -76,9 +81,13 @@ for (const file of files) {
         testCase.title,
         testCase.hours,
         usage,
-        frozen,
+        { tools: mcp.tools, run: frozen },
       )) as Verdict;
-      runs.push({ category: verdict.category, confidence: verdict.confidence });
+      runs.push({
+        category: verdict.category,
+        confidence: verdict.confidence,
+        summary: verdict.summary,
+      });
     } catch (err) {
       runs.push({ error: err instanceof Error ? err.message : String(err) });
     }
@@ -89,6 +98,7 @@ for (const file of files) {
     runs,
   });
 }
+await mcp.close();
 
 const categoryOf = (run: Run) => ('error' in run ? 'error' : run.category);
 const correctRuns = (r: (typeof results)[number]) =>
@@ -119,15 +129,25 @@ const confidenceStable = results.filter(
   (r) => new Set(r.runs.map(confidenceOf)).size === 1,
 ).length;
 // Confidence checked against the labels: a case labeled with two categories
-// is borderline and shouldn't get "high"; a clear case shouldn't get "low"
+// is borderline and shouldn't get "high"; a clear case shouldn't get "low".
+// The model's summary of each such run shows why it was that sure
 const calibrationIssues = results.flatMap((r) => {
-  const confidences = r.runs.map(confidenceOf);
   const borderline = r.expected.length > 1;
   const clear = r.expected.length === 1 && r.expected[0] !== 'unclear';
-  return (borderline && confidences.includes('high')) ||
-    (clear && confidences.includes('low'))
-    ? [`${r.name}: ${confidences.join('/')}`]
-    : [];
+  const offending = r.runs.filter(
+    (run): run is Verdict =>
+      !('error' in run) &&
+      ((borderline && run.confidence === 'high') ||
+        (clear && run.confidence === 'low')),
+  );
+  if (offending.length === 0) return [];
+  return [
+    {
+      case: r.name,
+      confidences: r.runs.map(confidenceOf).join('/'),
+      summaries: offending.map((run) => `${run.confidence}: ${run.summary}`),
+    },
+  ];
 });
 const cost = costUsd(usage.inputTokens, usage.outputTokens);
 const summary = {
@@ -151,7 +171,10 @@ console.log(
   `confidence stable ${confidenceStable}/${results.length} cases · ` +
     `calibration issues ${calibrationIssues.length}`,
 );
-for (const issue of calibrationIssues) console.log(`  ${issue}`);
+for (const issue of calibrationIssues) {
+  console.log(`  ${issue.case}: ${issue.confidences}`);
+  for (const summary of issue.summaries) console.log(`    ${summary}`);
+}
 
 await mkdir(RESULTS_DIR, { recursive: true });
 const file = `${RESULTS_DIR}/${new Date().toISOString().replaceAll(':', '-')}-${LABEL}.json`;

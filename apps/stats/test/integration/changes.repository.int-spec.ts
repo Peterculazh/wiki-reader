@@ -335,6 +335,8 @@ describe('ChangesRepository', () => {
         authors: '4',
         bot_edits: '1',
         bytes_delta: '950',
+        adding_edits: '4',
+        removing_edits: '1',
       });
     });
 
@@ -346,6 +348,40 @@ describe('ChangesRepository', () => {
         authors: '3',
         bot_edits: '1',
         bytes_delta: '150',
+        adding_edits: '3',
+        removing_edits: '1',
+      });
+    });
+
+    it('Should count an edit that keeps the size neither as adding nor as removing', async () => {
+      const mukachevo = { wiki: 'ukwiki', title: 'Мукачево' };
+      await repo.insertMany([
+        makeChange({
+          ...mukachevo,
+          eventTime: minutesAgo(10),
+          length_old: 100,
+          length_new: 110,
+        }),
+        makeChange({
+          ...mukachevo,
+          eventTime: minutesAgo(20),
+          length_old: 110,
+          length_new: 100,
+        }),
+        makeChange({
+          ...mukachevo,
+          eventTime: minutesAgo(30),
+          length_old: 100,
+          length_new: 100,
+        }),
+      ]);
+
+      const { summary } = await repo.getPageEdits('ukwiki', 'Мукачево', 24, 20);
+
+      expect(summary).toMatchObject({
+        edits: '3',
+        adding_edits: '1',
+        removing_edits: '1',
       });
     });
 
@@ -391,7 +427,14 @@ describe('ChangesRepository', () => {
       const result = await repo.getPageEdits('ukwiki', 'Ужгород', 24, 20);
 
       expect(result).toEqual({
-        summary: { edits: '0', authors: '0', bot_edits: '0', bytes_delta: '0' },
+        summary: {
+          edits: '0',
+          authors: '0',
+          bot_edits: '0',
+          bytes_delta: '0',
+          adding_edits: '0',
+          removing_edits: '0',
+        },
         edits: [],
         topAuthors: [],
       });
