@@ -4,7 +4,7 @@ import {
   type ToolRunner,
   type Usage,
 } from './investigate.ts';
-import { getJson, postJson } from './helper/callStats.ts';
+import { getJson, postJsonWithRetry } from './helper/callStats.ts';
 import { connectMcpTools } from './mcpTools.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -94,6 +94,8 @@ async function digest() {
   }
 
   return {
+    // stats saves a run once, so the POST below can be retried safely
+    runId: crypto.randomUUID(),
     generatedAt: new Date().toISOString(),
     hours: HOURS,
     wikis: WIKIS,
@@ -110,10 +112,11 @@ console.log(JSON.stringify(result, null, 2));
 
 if (result) {
   try {
-    const { id } = await postJson('/reports/digests', result);
+    const { id } = await postJsonWithRetry('/reports/digests', result);
     console.error(`Digest saved to stats, id ${id}`);
   } catch (err) {
-    // The LLM calls are already paid for: the result must not be lost
+    // Every attempt failed. The LLM calls are already paid for: the result
+    // must not be lost, and with its runId it can be posted again later
     const file = `digests/${result.generatedAt.replaceAll(':', '-')}.json`;
     await mkdir('digests', { recursive: true });
     await writeFile(file, JSON.stringify(result, null, 2));

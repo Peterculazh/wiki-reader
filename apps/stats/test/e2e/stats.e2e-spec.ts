@@ -325,7 +325,46 @@ describe('Stats (e2e): POSITIVE', () => {
         .get('/reports/digests/latest')
         .expect(200);
 
-      expect(latest.body).toEqual({ id: created.body.id, ...digest });
+      // runId is how stats spots a repeat, GET doesn't return it
+      const { runId: _, ...saved } = digest;
+      expect(latest.body).toEqual({ id: created.body.id, ...saved });
+    });
+
+    it('Should return the same id for the same run posted twice', async () => {
+      const digest = makeDigest();
+
+      const first = await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(digest)
+        .expect(201);
+      const repeat = await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(digest)
+        .expect(201);
+
+      expect(repeat.body).toEqual({ id: first.body.id });
+      const { rows } = await db.pool.query('SELECT count(*) FROM digests');
+      expect(rows[0].count).toBe('1');
+    });
+
+    it('Should keep the first digest of a run when a repeat differs', async () => {
+      const digest = makeDigest();
+
+      const first = await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(digest)
+        .expect(201);
+      const repeat = await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send({ ...digest, costUsd: 1, items: [] })
+        .expect(201);
+
+      expect(repeat.body).toEqual({ id: first.body.id });
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+      expect(latest.body.costUsd).toBe(digest.costUsd);
+      expect(latest.body.items).toEqual(digest.items);
     });
 
     it('Should save a digest without dataUntil', async () => {

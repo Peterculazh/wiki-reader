@@ -8,9 +8,14 @@ import {
   IsString,
   IsOptional,
   IsNumber,
+  IsUUID,
 } from 'class-validator';
 
 export class CreateDigestDTO {
+  /** One per digest run: a repeat of the same run is saved once */
+  @IsUUID('4')
+  runId: string;
+
   @IsISO8601()
   generatedAt: string;
 
