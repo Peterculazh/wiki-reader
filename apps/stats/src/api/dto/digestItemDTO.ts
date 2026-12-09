@@ -111,6 +111,7 @@ class DigestItemDTO implements DigestItem {
 
   @ValidateIf(isPresent('topAuthors'))
   @IsArray()
+  @IsObject({ each: true })
   @ValidateNested({ each: true })
   @Type(() => TopAuthorDTO)
   topAuthors?: TopAuthorDTO[];

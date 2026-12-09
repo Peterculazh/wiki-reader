@@ -93,6 +93,8 @@ describe('digestItemErrors', () => {
       },
     ],
     ['topAuthors', { ...verdictItem, topAuthors: { author: 'Someone' } }],
+    ['topAuthors', { ...verdictItem, topAuthors: [[topAuthor]] }],
+    ['topAuthors', { ...verdictItem, topAuthors: [[]] }],
     [
       'topAuthors.0.share',
       { ...verdictItem, topAuthors: [{ ...topAuthor, share: 1.5 }] },

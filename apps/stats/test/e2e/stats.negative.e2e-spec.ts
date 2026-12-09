@@ -166,6 +166,10 @@ describe('Stats (e2e): NEGATIVE', () => {
           topAuthors: [{ ...topAuthor, email: 'someone@example.org' }],
         }),
       ],
+      [
+        'a topAuthors entry that is an array',
+        withItem({ ...verdictItem, topAuthors: [[topAuthor]] }),
+      ],
       ['an item that is a string', withItem('Київ')],
       [
         'one bad item among good ones',
