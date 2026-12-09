@@ -107,6 +107,7 @@ class DigestItemDTO implements DigestItem {
 
   @ValidateIf(isPresent('error'))
   @IsString()
+  @IsNotEmpty()
   error?: string;
 
   @ValidateIf(isPresent('topAuthors'))

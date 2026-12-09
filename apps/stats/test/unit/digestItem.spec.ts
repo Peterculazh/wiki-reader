@@ -56,6 +56,7 @@ describe('digestItemErrors', () => {
     ['edits', { ...verdictItem, edits: '5' }],
     ['authors', { ...verdictItem, authors: 1.5 }],
     ['error', { ...errorItem, error: 42 }],
+    ['error', { ...errorItem, error: '' }],
     ['verdict', { ...errorItem, error: undefined, verdict: 'news' }],
     [
       'verdict.category',

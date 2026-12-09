@@ -133,6 +133,7 @@ describe('Stats (e2e): NEGATIVE', () => {
         'an item with edits as a string',
         withItem({ ...verdictItem, edits: '5' }),
       ],
+      ['an item with an empty error', withItem({ ...errorItem, error: '' })],
       [
         'an item with both a verdict and an error',
         withItem({ ...verdictItem, error: 'timeout' }),
