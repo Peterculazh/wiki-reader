@@ -80,6 +80,16 @@ describe('Stats (e2e): NEGATIVE', () => {
   });
 
   describe('POST /reports/digests', () => {
+    const [verdictItem, , errorItem] = makeDigest().items;
+    const withItem = (item: unknown) => ({ ...makeDigest(), items: [item] });
+    const topAuthor = {
+      author: 'Physics Sci',
+      edits: 4,
+      share: 0.8,
+      bytesDelta: 320,
+      bot: false,
+    };
+
     // JSON drops undefined, so `field: undefined` sends no field at all
     it.each([
       ['no runId', { ...makeDigest(), runId: undefined }],
@@ -112,6 +122,63 @@ describe('Stats (e2e): NEGATIVE', () => {
       ['no items', { ...makeDigest(), items: undefined }],
       ['items that is not an array', { ...makeDigest(), items: {} }],
       ['an unknown field', { ...makeDigest(), model: 'claude-haiku-5-5' }],
+      ['an item without wiki', withItem({ ...verdictItem, wiki: undefined })],
+      ['an item without title', withItem({ ...verdictItem, title: undefined })],
+      ['an item without edits', withItem({ ...verdictItem, edits: undefined })],
+      [
+        'an item without authors',
+        withItem({ ...verdictItem, authors: undefined }),
+      ],
+      [
+        'an item with edits as a string',
+        withItem({ ...verdictItem, edits: '5' }),
+      ],
+      ['an item with an empty error', withItem({ ...errorItem, error: '' })],
+      [
+        'an item with both a verdict and an error',
+        withItem({ ...verdictItem, error: 'timeout' }),
+      ],
+      [
+        'an item with neither a verdict nor an error',
+        withItem({ ...errorItem, error: undefined }),
+      ],
+      [
+        'an item with a null verdict',
+        withItem({ ...verdictItem, verdict: null }),
+      ],
+      [
+        'an item with an unknown category',
+        withItem({
+          ...verdictItem,
+          verdict: { ...verdictItem.verdict, category: 'drama' },
+        }),
+      ],
+      [
+        'an extra field inside a verdict',
+        withItem({
+          ...verdictItem,
+          verdict: { ...verdictItem.verdict, model: 'claude-haiku-5-5' },
+        }),
+      ],
+      [
+        'an extra field inside a topAuthors entry',
+        withItem({
+          ...verdictItem,
+          topAuthors: [{ ...topAuthor, email: 'someone@example.org' }],
+        }),
+      ],
+      [
+        'a topAuthors entry that is an array',
+        withItem({ ...verdictItem, topAuthors: [[topAuthor]] }),
+      ],
+      ['an item that is a string', withItem('Київ')],
+      [
+        'one bad item among good ones',
+        {
+          ...makeDigest(),
+          items: [verdictItem, { ...errorItem, wiki: undefined }],
+        },
+      ],
     ])('Should return a 400 for %s and save nothing', async (_, body) => {
       await request(app.getHttpServer())
         .post('/reports/digests')

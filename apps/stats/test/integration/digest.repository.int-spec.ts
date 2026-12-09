@@ -56,6 +56,34 @@ describe('DigestRepository', () => {
     });
   });
 
+  it('Should save and read extra fields at the top level of items as they were sent', async () => {
+    const [verdictItem, , errorItem] = makeDigest().items;
+    // Built in a variable first: TypeScript rejects unknown keys in a literal
+    const items = [
+      { ...verdictItem, model: 'claude-haiku-5-5', steps: 3 },
+      {
+        ...errorItem,
+        failedAt: { step: 6, tool: 'get_page_edits' },
+        retries: [1, 3],
+      },
+    ];
+    await repo.save(makeDigest({ items }));
+
+    const stored = await repo.findLatest();
+    expect(stored?.items).toEqual(items);
+  });
+
+  it('Should keep extra fields that hold null, Unicode or empty values', async () => {
+    const [verdictItem] = makeDigest().items;
+    const items = [
+      { ...verdictItem, note: 'Іриней — «перевірено»', tags: [], parent: null },
+    ];
+    await repo.save(makeDigest({ items }));
+
+    const stored = await repo.findLatest();
+    expect(stored?.items).toEqual(items);
+  });
+
   it('Should save a run once and return the same id for a repeat', async () => {
     const digest = makeDigest();
     const firstId = await repo.save(digest);

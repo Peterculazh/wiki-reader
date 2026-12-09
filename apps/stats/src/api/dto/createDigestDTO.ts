@@ -10,6 +10,8 @@ import {
   IsNumber,
   IsUUID,
 } from 'class-validator';
+import type { DigestItem } from '@app/contracts';
+import { IsDigestItems } from './digestItemDTO.js';
 
 export class CreateDigestDTO {
   /** One per digest run: a repeat of the same run is saved once */
@@ -42,5 +44,6 @@ export class CreateDigestDTO {
   costUsd: number;
 
   @IsArray()
-  items: unknown[];
+  @IsDigestItems()
+  items: DigestItem[];
 }

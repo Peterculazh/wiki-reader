@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Pool } from 'pg';
 import { DB_POOL } from '@app/postgres';
+import type { DigestItem } from '@app/contracts';
 
 export type DigestCreate = {
   runId: string;
@@ -10,7 +11,7 @@ export type DigestCreate = {
   dataUntil: string | null;
   skippedPages: number;
   costUsd: number;
-  items: unknown[];
+  items: DigestItem[];
 };
 
 export type DigestRow = {
@@ -22,7 +23,7 @@ export type DigestRow = {
   data_until: Date | null;
   skipped_pages: number;
   cost_usd: string;
-  items: unknown[];
+  items: DigestItem[];
 };
 
 @Injectable()
