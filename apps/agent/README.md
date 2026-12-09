@@ -44,6 +44,8 @@ node --env-file=.env apps/agent/src/main.ts ukwiki "Київ"
 
 The digest carries a `runId`, and stats saves each run once: a repeat of the same `runId` saves nothing and returns the id of the stored digest. That is what makes a retry safe when stats saved the digest but the response was lost. So the POST makes up to 3 attempts, each with a 10 s timeout, 1 s and then 3 s apart, and retries only network errors, timeouts and 5xx: a 4xx would fail again. Only this POST retries; the GETs before it don't.
 
+stats checks every item against `DigestItem` in [libs/contracts](../../libs/contracts/src/index.ts) before saving: the dashboard renders stored items as that type without checking them again, so a malformed item has to be stopped at the POST. An item carries exactly one of `verdict` and `error`. Its own extra fields are allowed and stored as sent, so the agent can record more about a page without a stats release. `verdict` and the `topAuthors` entries must match the contract exactly. One bad item rejects the whole digest with a 400.
+
 If stats still doesn't accept the digest, the run writes it, `runId` included, to `digests/` (git-ignored) and exits with code 1: the LLM calls are already paid for, so the result must not be lost. Posting that file to `/reports/digests` later saves it once, even if one of the attempts did get through.
 
 ## How the agent works

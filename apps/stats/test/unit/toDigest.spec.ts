@@ -11,7 +11,9 @@ function makeDigestRow(overrides: Partial<DigestRow> = {}): DigestRow {
     data_until: new Date('2026-11-24T16:28:56.675Z'),
     skipped_pages: 81,
     cost_usd: '0.005253',
-    items: [{ wiki: 'ukwiki', title: 'Київ' }],
+    items: [
+      { wiki: 'ukwiki', title: 'Київ', edits: 4, authors: 3, error: 'timeout' },
+    ],
     ...overrides,
   };
 }
@@ -26,7 +28,15 @@ describe('toDigest', () => {
       dataUntil: '2026-11-24T16:28:56.675Z',
       skippedPages: 81,
       costUsd: 0.005253,
-      items: [{ wiki: 'ukwiki', title: 'Київ' }],
+      items: [
+        {
+          wiki: 'ukwiki',
+          title: 'Київ',
+          edits: 4,
+          authors: 3,
+          error: 'timeout',
+        },
+      ],
     });
   });
 

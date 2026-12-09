@@ -1,3 +1,4 @@
+import type { DigestItem } from '@app/contracts';
 import type { DigestRow } from '../../domain/digest.repository.js';
 
 export type Digest = {
@@ -8,7 +9,7 @@ export type Digest = {
   dataUntil: string | null;
   skippedPages: number;
   costUsd: number;
-  items: unknown[];
+  items: DigestItem[];
 };
 
 export function toDigest(row: DigestRow): Digest {

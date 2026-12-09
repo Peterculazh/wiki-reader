@@ -379,5 +379,60 @@ describe('Stats (e2e): POSITIVE', () => {
 
       expect(latest.body.dataUntil).toBeNull();
     });
+
+    it('Should save extra fields at the top level of an item and return them', async () => {
+      const [verdictItem, , errorItem] = makeDigest().items;
+      const items = [
+        { ...verdictItem, model: 'claude-haiku-5-5', steps: 3 },
+        { ...errorItem, failedAt: { step: 6, tool: 'get_page_edits' } },
+      ];
+
+      await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(makeDigest({ items }))
+        .expect(201);
+
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(latest.body.items).toEqual(items);
+    });
+
+    it('Should save an item with topAuthors and return it', async () => {
+      const [verdictItem] = makeDigest().items;
+      const items = [
+        {
+          ...verdictItem,
+          topAuthors: [
+            {
+              author: 'Physics Sci',
+              edits: 4,
+              share: 0.8,
+              bytesDelta: 320,
+              bot: false,
+            },
+            {
+              author: 'TidyBot',
+              edits: 1,
+              share: 0.2,
+              bytesDelta: -4,
+              bot: true,
+            },
+          ],
+        },
+      ];
+
+      await request(app.getHttpServer())
+        .post('/reports/digests')
+        .send(makeDigest({ items }))
+        .expect(201);
+
+      const latest = await request(app.getHttpServer())
+        .get('/reports/digests/latest')
+        .expect(200);
+
+      expect(latest.body.items).toEqual(items);
+    });
   });
 });
