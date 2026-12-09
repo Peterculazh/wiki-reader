@@ -7,7 +7,7 @@ Plain Node 24 scripts, outside the Nest monorepo and with no build step: Node st
 ## What a digest run does
 
 ```
-digest.ts
+digest.ts                       one runId per run, crypto.randomUUID()
   ├─ GET /reports/status        data more than 60 minutes behind: skip the run
   ├─ GET /reports/top-pages     the 50 busiest pages per wiki in the last 12 hours
   ├─ keep pages with 3+ authors one person's edits aren't worth an LLM call
@@ -15,8 +15,9 @@ digest.ts
   ├─ investigate() per page     Claude Haiku, up to 6 steps:
   │    get_page_edits           MCP tool call → GET /reports/page-edits
   │    submit_verdict           category, confidence, summary, evidence
-  └─ POST /reports/digests      stats stores it, the dashboard shows the latest one
-                                stats didn't take it: written to digests/<time>.json
+  └─ POST /reports/digests      stats stores the run once, the dashboard shows the latest one
+                                network error, timeout (10 s) or 5xx: retried after 1 s, then 3 s
+                                still not saved, or a 4xx: written to digests/<time>.json
 ```
 
 A run of 3 pages per wiki costs well under a cent; the agent prints the token count and the cost of every investigation.
@@ -41,7 +42,9 @@ node --env-file=.env apps/agent/src/main.ts ukwiki "Київ"
 | `DIGEST_SIZE`       | `3`                     | Pages investigated per wiki                    |
 | `MIN_AUTHORS`       | `3`                     | Pages with fewer distinct authors are skipped  |
 
-If stats doesn't accept the digest, the run writes it to `digests/` (git-ignored) and exits with code 1: the LLM calls are already paid for, so the result must not be lost.
+The digest carries a `runId`, and stats saves each run once: a repeat of the same `runId` saves nothing and returns the id of the stored digest. That is what makes a retry safe when stats saved the digest but the response was lost. So the POST makes up to 3 attempts, each with a 10 s timeout, 1 s and then 3 s apart, and retries only network errors, timeouts and 5xx: a 4xx would fail again. Only this POST retries; the GETs before it don't.
+
+If stats still doesn't accept the digest, the run writes it, `runId` included, to `digests/` (git-ignored) and exits with code 1: the LLM calls are already paid for, so the result must not be lost. Posting that file to `/reports/digests` later saves it once, even if one of the attempts did get through.
 
 ## How the agent works
 
@@ -71,6 +74,8 @@ The categories, with the thresholds the evals below settled on:
 ```bash
 npm test -- apps/agent
 ```
+
+[callStats.spec.ts](test/callStats.spec.ts) runs the digest POST against a fake `fetch`: it retries a network error, a timeout and a 5xx, stops after 3 attempts, waits 1 s and then 3 s, and never retries a 4xx.
 
 [mcpTools.spec.ts](test/mcpTools.spec.ts) starts the real MCP server, pointed at a fake stats API: the model gets only `get_page_edits`, the window is filled in when the model leaves it out, errors from stats and from the schema come back as errors, and other tools are refused. The loop returns the verdict after a tool call, offers the model the server's tools and `submit_verdict`, sends a failed tool call back as an error, nudges after a plain-text answer and gives up after 6 steps. The loop tests run against a fake Anthropic client: no API calls and no key needed.
 

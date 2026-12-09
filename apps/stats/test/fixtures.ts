@@ -91,6 +91,7 @@ export function makeDigest(
   overrides: Partial<DigestCreate> = {},
 ): DigestCreate {
   return {
+    runId: randomUUID(),
     generatedAt: '2026-11-24T16:29:28.443Z',
     hours: 12,
     wikis: ['ukwiki', 'enwiki'],

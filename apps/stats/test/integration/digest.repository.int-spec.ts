@@ -45,6 +45,7 @@ describe('DigestRepository', () => {
 
     expect(await repo.findLatest()).toEqual({
       id: expect.any(String),
+      run_id: digest.runId,
       generated_at: new Date('2026-11-24T16:29:28.443Z'),
       hours: 12,
       wikis: ['ukwiki', 'enwiki'],
@@ -53,5 +54,53 @@ describe('DigestRepository', () => {
       cost_usd: '0.005253',
       items: digest.items,
     });
+  });
+
+  it('Should save a run once and return the same id for a repeat', async () => {
+    const digest = makeDigest();
+    const firstId = await repo.save(digest);
+    const repeatId = await repo.save(digest);
+
+    expect(repeatId).toBe(firstId);
+    const { rows } = await db.pool.query('SELECT count(*) FROM digests');
+    expect(rows[0].count).toBe('1');
+  });
+
+  it('Should keep the stored digest when a repeat carries other data', async () => {
+    const digest = makeDigest();
+    const firstId = await repo.save(digest);
+    const repeatId = await repo.save({
+      ...digest,
+      generatedAt: '2026-11-25T16:29:28.443Z',
+      costUsd: 1,
+      items: [],
+    });
+
+    expect(repeatId).toBe(firstId);
+    const stored = await repo.findLatest();
+    expect(stored?.generated_at).toEqual(new Date(digest.generatedAt));
+    expect(stored?.cost_usd).toBe('0.005253');
+    expect(stored?.items).toEqual(digest.items);
+  });
+
+  it('Should save concurrent saves of one run once', async () => {
+    const digest = makeDigest();
+    // Pool connections, so the inserts race in Postgres
+    const ids = await Promise.all(
+      Array.from({ length: 5 }, () => repo.save(digest)),
+    );
+
+    expect(new Set(ids).size).toBe(1);
+    const { rows } = await db.pool.query('SELECT id FROM digests');
+    expect(rows).toEqual([{ id: ids[0] }]);
+  });
+
+  it('Should save different runs as different digests', async () => {
+    const firstId = await repo.save(makeDigest());
+    const secondId = await repo.save(makeDigest());
+
+    expect(secondId).not.toBe(firstId);
+    const { rows } = await db.pool.query('SELECT count(*) FROM digests');
+    expect(rows[0].count).toBe('2');
   });
 });

@@ -4,6 +4,7 @@ import type { DigestRow } from '../../src/domain/digest.repository.js';
 function makeDigestRow(overrides: Partial<DigestRow> = {}): DigestRow {
   return {
     id: '42',
+    run_id: '6f1c2b0e-3a4d-4c5e-9f60-718293a4b5c6',
     generated_at: new Date('2026-11-24T16:29:28.443Z'),
     hours: 12,
     wikis: ['ukwiki', 'enwiki'],

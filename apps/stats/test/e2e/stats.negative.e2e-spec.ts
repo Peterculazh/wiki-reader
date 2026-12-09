@@ -82,6 +82,14 @@ describe('Stats (e2e): NEGATIVE', () => {
   describe('POST /reports/digests', () => {
     // JSON drops undefined, so `field: undefined` sends no field at all
     it.each([
+      ['no runId', { ...makeDigest(), runId: undefined }],
+      ['runId that is not a UUID', { ...makeDigest(), runId: 'run-1' }],
+      ['an empty runId', { ...makeDigest(), runId: '' }],
+      ['runId as a number', { ...makeDigest(), runId: 42 }],
+      [
+        'runId that is a UUID but not v4',
+        { ...makeDigest(), runId: 'a8098c1a-f86e-11da-bd1a-00112444be1e' },
+      ],
       ['no generatedAt', { ...makeDigest(), generatedAt: undefined }],
       [
         'generatedAt that is not a date',
